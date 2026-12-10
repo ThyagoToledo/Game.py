@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GamePy - Tensura: Caverna do Selo</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">TENSURA RPG</span>
+        <h1>GamePy — Caverna do Selo</h1>
+      </div>
+      <nav class="nav-tabs" aria-label="Menu principal">
+        <button type="button" class="tab-btn active" data-tab="play">Jogar</button>
+        <button type="button" class="tab-btn" data-tab="ranking">Ranking</button>
+        <button type="button" class="tab-btn" data-tab="howto">Como Jogar</button>
+      </nav>
+    </header>
+
+    <main class="main-area">
+      <!-- Aba Jogar -->
+      <section id="tab-play" class="tab-panel active">
+        <div id="menu-card" class="card menu-card">
+          <h2>Aventure-se como Rimuru Slime</h2>
+          <p class="subtitle">
+            Port Python + pygame-ce rodando em WebAssembly direto no navegador, com save local persistente no IndexedDB.
+          </p>
+
+          <div class="menu-actions">
+            <button type="button" id="btn-continue" class="btn btn-gold" disabled>
+              Continuar (Save Local)
+            </button>
+            <button type="button" id="btn-play" class="btn btn-magicule">
+              Iniciar Jogo
+            </button>
+          </div>
+
+          <div class="save-tools">
+            <button type="button" id="btn-export-save" class="btn btn-secondary">
+              Exportar Save (.json)
+            </button>
+            <label class="btn btn-secondary file-label" for="input-import-save">
+              Importar Save (.json)
+              <input type="file" id="input-import-save" accept=".json,application/json" hidden />
+            </label>
+          </div>
+
+          <p id="save-status" class="status-note" aria-live="polite"></p>
+        </div>
+
+        <div id="stage-wrap" class="stage-wrap hidden">
+          <div id="loader-overlay" class="loader-overlay">
+            <div class="loader-box">
+              <p id="loader-status" class="loader-status">Preparando runtime WebAssembly...</p>
+              <div class="progress-track">
+                <div id="loader-bar" class="progress-bar" style="width: 0%;"></div>
+              </div>
+              <p id="loader-percent" class="loader-percent">0%</p>
+            </div>
+          </div>
+
+          <iframe
+            id="game-frame"
+            class="game-frame"
+            title="TensuraGame - GamePy"
+            allow="autoplay; fullscreen"
+          ></iframe>
+
+          <div id="touch-controls" class="touch-controls" aria-label="Controles de toque">
+            <div class="dpad">
+              <button type="button" class="touch-btn dpad-up" data-key="ArrowUp" data-code="ArrowUp" data-keycode="38" aria-label="Cima">Cima</button>
+              <div class="dpad-mid">
+                <button type="button" class="touch-btn" data-key="ArrowLeft" data-code="ArrowLeft" data-keycode="37" aria-label="Esquerda">Esq</button>
+                <button type="button" class="touch-btn" data-key="ArrowRight" data-code="ArrowRight" data-keycode="39" aria-label="Direita">Dir</button>
+              </div>
+              <button type="button" class="touch-btn dpad-down" data-key="ArrowDown" data-code="ArrowDown" data-keycode="40" aria-label="Baixo">Baixo</button>
+            </div>
+            <div class="action-pad">
+              <button type="button" class="touch-btn touch-action" data-key="e" data-code="KeyE" data-keycode="69" aria-label="Interagir">E / Acao</button>
+              <button type="button" class="touch-btn touch-pause" data-key="p" data-code="KeyP" data-keycode="80" aria-label="Pausa">Pausa</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aba Ranking -->
+      <section id="tab-ranking" class="tab-panel">
+        <div class="card">
+          <div class="ranking-header">
+            <h2>Ranking Global</h2>
+            <select id="ranking-arc" class="arc-select" aria-label="Filtrar por arco">
+              <option value="caverna">Caverna do Selo</option>
+              <option value="veldora">Veldora</option>
+              <option value="lobos">Lobos Terriveis</option>
+              <option value="tempest">Tempest e Dwargon</option>
+            </select>
+          </div>
+          <p id="ranking-status" class="status-note">
+            O placar online sera ativado junto ao banco Neon Postgres no Estagio 5.
+          </p>
+          <div class="table-wrap">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Jogador</th>
+                  <th>Arco</th>
+                  <th>Tempo</th>
+                  <th>Magiaules</th>
+                  <th>Nivel</th>
+                </tr>
+              </thead>
+              <tbody id="ranking-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aba Como Jogar -->
+      <section id="tab-howto" class="tab-panel">
+        <div class="card howto-card">
+          <h2>Controles e Recursos</h2>
+          <ul class="howto-list">
+            <li>Movimento: Setas do teclado ou WASD (no celular, use o direcional virtual).</li>
+            <li>Confirmar / Interagir: Enter, Espaco ou E.</li>
+            <li>Pausa e Opcoes: ESC ou P (volumes de musica/SFX e modo de timing).</li>
+            <li>Tela Cheia no PC: F11.</li>
+            <li>Save Local: gravado automaticamente na pasta do jogo e sincronizado com o IndexedDB do navegador. Use Exportar/Importar para backup manual.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Projeto autoral de <a href="https://github.com/ThyagoToledo" target="_blank" rel="noopener noreferrer">ThyagoToledo</a></span>
+    </footer>
+  </div>
+
+  <script src="save-bridge.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

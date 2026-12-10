@@ -368,6 +368,64 @@ window.addEventListener("pagehide", () => {
     }
 });
 
+window.__tensuraPersistRequested = false;
+window.tensuraRequestPersist = function() {
+    if (window.__tensuraPersistRequested) {
+        return;
+    }
+    window.__tensuraPersistRequested = true;
+    try {
+        if (window.parent && window.parent !== window && window.parent.tensuraApi) {
+            window.parent.tensuraApi.requestStoragePersistence();
+            return;
+        }
+        if (navigator.storage && typeof navigator.storage.persist === "function") {
+            navigator.storage.persist().catch((err) => {
+                console.warn("navigator.storage.persist:", err);
+            });
+        }
+    } catch (err) {
+        console.warn("tensuraRequestPersist:", err);
+    }
+};
+
+window.__tensuraReadySent = false;
+const _tensuraProgressTimer = setInterval(() => {
+    if (window.__tensuraReadySent) {
+        clearInterval(_tensuraProgressTimer);
+        return;
+    }
+    try {
+        const target = window.parent && window.parent !== window ? window.parent : null;
+        const canvasEl = document.getElementById("canvas");
+        const progressEl = document.getElementById("progress");
+        const statusEl = document.getElementById("status");
+        const infoEl = document.getElementById("infobox");
+        if (canvasEl && canvasEl.width >= 320 && canvasEl.height >= 200) {
+            window.__tensuraReadySent = true;
+            if (target) {
+                target.postMessage({ type: "tensura:ready" }, window.location.origin);
+            }
+            clearInterval(_tensuraProgressTimer);
+            return;
+        }
+        if (target && progressEl) {
+            const msgText = (infoEl && infoEl.innerText) || (statusEl && statusEl.innerText) || "";
+            target.postMessage(
+                {
+                    type: "tensura:progress",
+                    value: Number(progressEl.value || 0),
+                    max: Number(progressEl.max || 100),
+                    status: msgText,
+                },
+                window.location.origin
+            );
+        }
+    } catch (err) {
+        console.warn("tensuraProgressTimer:", err);
+    }
+}, 120);
+
 </script>
 
     <title>{{cookiecutter.title}}</title>

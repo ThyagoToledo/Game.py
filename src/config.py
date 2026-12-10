@@ -77,7 +77,7 @@ class GameSettings:
 
 
 def sync_web_saves_dir(saves_dir: Path | None = None) -> None:
-    """Notify the Pygbag IndexedDB bridge when running inside WebAssembly."""
+    """Sync volatile Emscripten MEMFS saves to IndexedDB via tools/pygbag_default.tmpl bridge."""
     if sys.platform != "emscripten":
         return
     target = saves_dir or SAVES_DIR
@@ -85,7 +85,8 @@ def sync_web_saves_dir(saves_dir: Path | None = None) -> None:
         import platform
 
         platform.window.tensuraIdbSync(target.as_posix())
-    except Exception as exc:
+        platform.window.tensuraRequestPersist()
+    except (AttributeError, ImportError, RuntimeError) as exc:
         LOGGER.warning("IndexedDB sync callback unavailable: %s", exc)
 
 

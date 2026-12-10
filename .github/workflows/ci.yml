@@ -35,7 +35,5 @@ jobs:
           SDL_AUDIODRIVER: dummy
         run: pytest -v
 
-      - name: Build Pygbag WebAssembly bundle and enforce 25 MB cap
-        run: |
-          python -m pygbag --build --template tools/pygbag_default.tmpl .
-          python -c "import pathlib; apks = list(pathlib.Path('build/web').glob('*.apk')); assert len(apks) == 1, apks; size_mb = apks[0].stat().st_size / (1024 * 1024); print(f'{apks[0].name}: {size_mb:.2f} MB'); assert size_mb < 25.0"
+      - name: Build Pygbag WebAssembly bundle and assemble site shell
+        run: python tools/assemble_web.py --build
