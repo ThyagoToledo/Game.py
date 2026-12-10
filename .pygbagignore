@@ -1,0 +1,17 @@
+.venv
+tests
+tools
+api
+site
+docs
+saves
+*.wav
+iniciar_jogo.bat
+requirements.txt
+vercel.json
+README.md
+*.md
+.git
+.gitignore
+.pytest_cache
+__pycache__

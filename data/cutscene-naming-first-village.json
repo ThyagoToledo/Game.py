@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "sequenceId": "naming_first_village",
+  "locale": "pt-BR",
+  "dialogueIsOriginal": true,
+  "storyGate": "after_dire_wolf_resolution_complete",
+  "skippableAfterSeconds": 0.5,
+  "finalEvent": "ranga_named_and_village_route_ready",
+  "participants": {
+    "rimuru": { "displayName": "Rimuru", "portraitSetId": "rimuru_slime_dialogue_v1" },
+    "ranga": { "displayName": "Ranga", "portraitSetId": "ranga_loyal" },
+    "goblin_elder": { "displayName": "Anciao Goblin", "portraitSetId": "goblin_elder" },
+    "great_sage": { "displayName": "Grande Sabio", "portraitSetId": null }
+  },
+  "rules": {
+    "advanceAction": "INTERACT",
+    "environmentContinuesDuringDialogue": true,
+    "greatSageUsesCyanIndicatorInsteadOfPortrait": true,
+    "skipUsesSameFinalizerAsFullPlayback": true,
+    "maxVisibleLines": 3
+  },
+  "beats": [
+    {
+      "id": "village_threshold",
+      "cameraCue": "goblin_village_wide_at_dusk",
+      "audioCues": ["tempest_forest_theme_fade_in"],
+      "autoDurationSeconds": 1.2,
+      "lines": []
+    },
+    {
+      "id": "elder_welcome",
+      "cameraCue": "elder_foreground_ranga_background",
+      "eventsOnEnter": ["goblin_elder_bow", "ranga_guard_idle"],
+      "lines": [
+        {
+          "id": "nfy_001",
+          "speaker": "goblin_elder",
+          "portrait": "wise",
+          "text": "A aldeia respira outra vez. Nao temos muralhas fortes, mas podemos aprender."
+        },
+        {
+          "id": "nfy_002",
+          "speaker": "rimuru",
+          "portrait": "curious",
+          "text": "Entao vamos comecar pelo que voces conseguem construir hoje. O resto vem depois."
+        }
+      ]
+    },
+    {
+      "id": "ranga_name",
+      "cameraCue": "rimuru_and_ranga_low_medium",
+      "oneShotClips": ["cutscene_ranga_arrival_canon_v2"],
+      "audioCues": ["ranga_call"],
+      "lines": [
+        {
+          "id": "nfy_003",
+          "speaker": "ranga",
+          "portrait": "loyal",
+          "text": "Se devo caminhar ao seu lado, quero carregar um nome que seja meu."
+        },
+        {
+          "id": "nfy_004",
+          "speaker": "rimuru",
+          "portrait": "friendly",
+          "text": "Ranga. Que esse nome lembre a tempestade e a lealdade que voce escolheu."
+        },
+        {
+          "id": "nfy_005",
+          "speaker": "great_sage",
+          "portrait": null,
+          "text": "Nome confirmado. Vinculo de alianca registrado sem alterar a autonomia do individuo."
+        }
+      ],
+      "eventsAfterLastLine": ["ranga_named"]
+    },
+    {
+      "id": "village_route_ready",
+      "cameraCue": "village_gate_match_exploration_rig",
+      "eventsOnEnter": ["goblin_village_route_unlocked", "ranga_named_and_village_route_ready"],
+      "autoDurationSeconds": 0.5,
+      "lines": []
+    }
+  ]
+}

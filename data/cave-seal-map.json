@@ -1,0 +1,686 @@
+{
+  "startArea": "cave_awakening",
+  "areas": [
+    {
+      "id": "cave_awakening",
+      "cols": 30,
+      "rows": 20,
+      "cellSize": 32,
+      "spawnX": 176,
+      "spawnY": 176,
+      "walls": [
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 29,
+          "row1": 3
+        },
+        {
+          "col0": 0,
+          "row0": 4,
+          "col1": 3,
+          "row1": 4
+        },
+        {
+          "col0": 7,
+          "row0": 4,
+          "col1": 11,
+          "row1": 4
+        },
+        {
+          "col0": 14,
+          "row0": 4,
+          "col1": 29,
+          "row1": 4
+        },
+        {
+          "col0": 0,
+          "row0": 5,
+          "col1": 2,
+          "row1": 19
+        },
+        {
+          "col0": 8,
+          "row0": 5,
+          "col1": 10,
+          "row1": 5
+        },
+        {
+          "col0": 15,
+          "row0": 5,
+          "col1": 29,
+          "row1": 6
+        },
+        {
+          "col0": 3,
+          "row0": 6,
+          "col1": 3,
+          "row1": 19
+        },
+        {
+          "col0": 4,
+          "row0": 7,
+          "col1": 4,
+          "row1": 19
+        },
+        {
+          "col0": 17,
+          "row0": 7,
+          "col1": 29,
+          "row1": 7
+        },
+        {
+          "col0": 5,
+          "row0": 8,
+          "col1": 5,
+          "row1": 19
+        },
+        {
+          "col0": 18,
+          "row0": 8,
+          "col1": 29,
+          "row1": 8
+        },
+        {
+          "col0": 23,
+          "row0": 9,
+          "col1": 29,
+          "row1": 14
+        },
+        {
+          "col0": 6,
+          "row0": 10,
+          "col1": 10,
+          "row1": 19
+        },
+        {
+          "col0": 19,
+          "row0": 10,
+          "col1": 19,
+          "row1": 10
+        },
+        {
+          "col0": 22,
+          "row0": 10,
+          "col1": 22,
+          "row1": 13
+        },
+        {
+          "col0": 11,
+          "row0": 11,
+          "col1": 13,
+          "row1": 19
+        },
+        {
+          "col0": 20,
+          "row0": 11,
+          "col1": 21,
+          "row1": 11
+        },
+        {
+          "col0": 14,
+          "row0": 12,
+          "col1": 16,
+          "row1": 19
+        },
+        {
+          "col0": 21,
+          "row0": 12,
+          "col1": 21,
+          "row1": 12
+        },
+        {
+          "col0": 17,
+          "row0": 13,
+          "col1": 17,
+          "row1": 19
+        },
+        {
+          "col0": 18,
+          "row0": 14,
+          "col1": 18,
+          "row1": 19
+        },
+        {
+          "col0": 19,
+          "row0": 15,
+          "col1": 20,
+          "row1": 19
+        },
+        {
+          "col0": 25,
+          "row0": 15,
+          "col1": 29,
+          "row1": 15
+        },
+        {
+          "col0": 21,
+          "row0": 16,
+          "col1": 21,
+          "row1": 19
+        },
+        {
+          "col0": 26,
+          "row0": 16,
+          "col1": 29,
+          "row1": 19
+        },
+        {
+          "col0": 22,
+          "row0": 17,
+          "col1": 25,
+          "row1": 19
+        }
+      ],
+      "interactables": [
+        {
+          "id": "shallow_water",
+          "x": 144,
+          "y": 208,
+          "radius": 24,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_water",
+          "collectible": false
+        },
+        {
+          "id": "cave_hipokute_patch",
+          "x": 240,
+          "y": 208,
+          "radius": 24,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_cave_hipokute",
+          "collectible": true
+        },
+        {
+          "id": "cave_crystal_cyan",
+          "x": 208,
+          "y": 304,
+          "radius": 24,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_crystal",
+          "collectible": true
+        },
+        {
+          "id": "mineral_vein",
+          "x": 432,
+          "y": 240,
+          "radius": 24,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_vein",
+          "collectible": true
+        },
+        {
+          "id": "magicule_cluster",
+          "x": 688,
+          "y": 304,
+          "radius": 24,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_magicule",
+          "collectible": true
+        },
+        {
+          "id": "cave_crystal_vein_1",
+          "x": 624,
+          "y": 432,
+          "radius": 24,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_crystal_vein",
+          "collectible": true
+        },
+        {
+          "id": "vibrating_wall",
+          "x": 688,
+          "y": 464,
+          "radius": 22,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_wall",
+          "collectible": false
+        },
+        {
+          "id": "cave_gallery_exit",
+          "x": 752,
+          "y": 528,
+          "radius": 28,
+          "verb": "ENTER",
+          "targetAreaId": "cave_gallery",
+          "targetSpawnX": 208,
+          "targetSpawnY": 80
+        }
+      ]
+    },
+    {
+      "id": "cave_gallery",
+      "cols": 20,
+      "rows": 24,
+      "cellSize": 32,
+      "spawnX": 208,
+      "spawnY": 80,
+      "walls": [
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 19,
+          "row1": 0
+        },
+        {
+          "col0": 0,
+          "row0": 1,
+          "col1": 4,
+          "row1": 14
+        },
+        {
+          "col0": 9,
+          "row0": 1,
+          "col1": 19,
+          "row1": 2
+        },
+        {
+          "col0": 5,
+          "row0": 2,
+          "col1": 5,
+          "row1": 7
+        },
+        {
+          "col0": 8,
+          "row0": 2,
+          "col1": 8,
+          "row1": 11
+        },
+        {
+          "col0": 9,
+          "row0": 3,
+          "col1": 14,
+          "row1": 8
+        },
+        {
+          "col0": 17,
+          "row0": 3,
+          "col1": 19,
+          "row1": 6
+        },
+        {
+          "col0": 15,
+          "row0": 7,
+          "col1": 15,
+          "row1": 7
+        },
+        {
+          "col0": 18,
+          "row0": 7,
+          "col1": 19,
+          "row1": 23
+        },
+        {
+          "col0": 5,
+          "row0": 9,
+          "col1": 5,
+          "row1": 12
+        },
+        {
+          "col0": 9,
+          "row0": 9,
+          "col1": 12,
+          "row1": 9
+        },
+        {
+          "col0": 16,
+          "row0": 9,
+          "col1": 17,
+          "row1": 12
+        },
+        {
+          "col0": 9,
+          "row0": 10,
+          "col1": 11,
+          "row1": 12
+        },
+        {
+          "col0": 15,
+          "row0": 10,
+          "col1": 15,
+          "row1": 11
+        },
+        {
+          "col0": 12,
+          "row0": 12,
+          "col1": 12,
+          "row1": 13
+        },
+        {
+          "col0": 10,
+          "row0": 13,
+          "col1": 11,
+          "row1": 13
+        },
+        {
+          "col0": 17,
+          "row0": 13,
+          "col1": 17,
+          "row1": 14
+        },
+        {
+          "col0": 0,
+          "row0": 15,
+          "col1": 2,
+          "row1": 23
+        },
+        {
+          "col0": 14,
+          "row0": 16,
+          "col1": 17,
+          "row1": 23
+        },
+        {
+          "col0": 3,
+          "row0": 17,
+          "col1": 3,
+          "row1": 23
+        },
+        {
+          "col0": 12,
+          "row0": 17,
+          "col1": 13,
+          "row1": 23
+        },
+        {
+          "col0": 4,
+          "row0": 20,
+          "col1": 4,
+          "row1": 23
+        },
+        {
+          "col0": 11,
+          "row0": 20,
+          "col1": 11,
+          "row1": 23
+        },
+        {
+          "col0": 5,
+          "row0": 21,
+          "col1": 10,
+          "row1": 23
+        }
+      ],
+      "interactables": [
+        {
+          "id": "cave_gallery_seal",
+          "x": 240,
+          "y": 544,
+          "radius": 44,
+          "verb": "TALK",
+          "dialogueId": "dlg_gallery_seal",
+          "collectible": false
+        },
+        {
+          "id": "cave_gallery_crystal_vein",
+          "x": 528,
+          "y": 496,
+          "radius": 28,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_crystal_vein",
+          "collectible": true
+        },
+        {
+          "id": "cave_forest_exit",
+          "x": 496,
+          "y": 112,
+          "radius": 36,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_cave_exit",
+          "collectible": false
+        }
+      ]
+    },
+    {
+      "id": "jura_forest_approach",
+      "cols": 20,
+      "rows": 16,
+      "cellSize": 32,
+      "spawnX": 320,
+      "spawnY": 152,
+      "walls": [
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 19,
+          "row1": 2
+        },
+        {
+          "col0": 0,
+          "row0": 15,
+          "col1": 8,
+          "row1": 15
+        },
+        {
+          "col0": 11,
+          "row0": 15,
+          "col1": 19,
+          "row1": 15
+        },
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 0,
+          "row1": 15
+        },
+        {
+          "col0": 19,
+          "row0": 0,
+          "col1": 19,
+          "row1": 15
+        }
+      ],
+      "interactables": [
+        {
+          "id": "jura_wolf_tracks",
+          "x": 256,
+          "y": 260,
+          "radius": 24,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_jura_wolf_tracks",
+          "collectible": false
+        },
+        {
+          "id": "jura_medicinal_herb",
+          "x": 192,
+          "y": 320,
+          "radius": 24,
+          "verb": "COLLECT",
+          "dialogueId": "dlg_jura_herb",
+          "collectible": true
+        },
+        {
+          "id": "goblin_scout_leader",
+          "x": 474,
+          "y": 270,
+          "radius": 38,
+          "verb": "TALK",
+          "dialogueId": "dlg_goblin_scout_camp",
+          "collectible": false
+        },
+        {
+          "id": "forest_path_north",
+          "x": 288,
+          "y": 396,
+          "radius": 24,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_forest_path_north",
+          "collectible": false
+        },
+        {
+          "id": "forest_village_gate",
+          "x": 320,
+          "y": 476,
+          "radius": 40,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_village_road_locked",
+          "collectible": false
+        }
+      ]
+    },
+    {
+      "id": "goblin_village_pre_naming",
+      "cols": 32,
+      "rows": 24,
+      "cellSize": 32,
+      "spawnX": 512,
+      "spawnY": 112,
+      "walls": [
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 14,
+          "row1": 0
+        },
+        {
+          "col0": 17,
+          "row0": 0,
+          "col1": 31,
+          "row1": 0
+        },
+        {
+          "col0": 0,
+          "row0": 23,
+          "col1": 14,
+          "row1": 23
+        },
+        {
+          "col0": 17,
+          "row0": 23,
+          "col1": 31,
+          "row1": 23
+        },
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 0,
+          "row1": 23
+        },
+        {
+          "col0": 31,
+          "row0": 0,
+          "col1": 31,
+          "row1": 23
+        }
+      ],
+      "interactables": [
+        {
+          "id": "goblin_scout_village",
+          "x": 548,
+          "y": 170,
+          "radius": 32,
+          "verb": "TALK",
+          "dialogueId": "dlg_scout_village_pre",
+          "collectible": false
+        },
+        {
+          "id": "goblin_elder_npc",
+          "x": 452,
+          "y": 384,
+          "radius": 34,
+          "verb": "TALK",
+          "dialogueId": "dlg_goblin_elder_threat",
+          "collectible": false
+        },
+        {
+          "id": "village_project_board",
+          "x": 384,
+          "y": 440,
+          "radius": 30,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_village_board_pre_duel",
+          "collectible": false
+        },
+        {
+          "id": "village_tents",
+          "x": 192,
+          "y": 416,
+          "radius": 28,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_tents_inspect",
+          "collectible": false
+        },
+        {
+          "id": "ranga_loyal_npc",
+          "x": 608,
+          "y": 384,
+          "radius": 34,
+          "verb": "TALK",
+          "dialogueId": "dlg_ranga_allegiance",
+          "collectible": false
+        },
+        {
+          "id": "prep_entrance_barrier",
+          "x": 512,
+          "y": 148,
+          "radius": 32,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_prep_entrance",
+          "collectible": false
+        },
+        {
+          "id": "prep_flank_torches",
+          "x": 272,
+          "y": 464,
+          "radius": 32,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_prep_flank",
+          "collectible": false
+        },
+        {
+          "id": "prep_controlled_bait",
+          "x": 752,
+          "y": 464,
+          "radius": 32,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_prep_bait",
+          "collectible": false
+        },
+        {
+          "id": "village_boss_gate",
+          "x": 512,
+          "y": 724,
+          "radius": 44,
+          "verb": "EXAMINE",
+          "dialogueId": "dlg_village_boss_gate",
+          "collectible": false
+        }
+      ]
+    },
+    {
+      "id": "dire_wolf_clearing",
+      "cols": 20,
+      "rows": 16,
+      "cellSize": 32,
+      "spawnX": 180,
+      "spawnY": 240,
+      "walls": [
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 19,
+          "row1": 0
+        },
+        {
+          "col0": 0,
+          "row0": 15,
+          "col1": 19,
+          "row1": 15
+        },
+        {
+          "col0": 0,
+          "row0": 0,
+          "col1": 0,
+          "row1": 15
+        },
+        {
+          "col0": 19,
+          "row0": 0,
+          "col1": 19,
+          "row1": 15
+        }
+      ],
+      "interactables": []
+    }
+  ]
+}

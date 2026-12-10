@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "contractId": "cave_current_route_expansion_v1",
+  "status": "activated_live",
+  "coordinateConvention": {
+    "origin": "bottom_left",
+    "unit": "pixel",
+    "cellSize": 32,
+    "note": "World coordinates align 1:1 with Ignis ExplorationMap bottom-left origin and baked seamless v3 cave backgrounds."
+  },
+  "invariants": [
+    "cave-seal-map.json runs directly on expanded v3 grids (30x20 and 20x24).",
+    "Existing semantic area and interactable IDs remain stable.",
+    "CaveAwakeningExpandedBg sits at (0, 0) [960x640] and CaveGalleryExpandedBg at (1400, 0) [640x768] without overlap.",
+    "Legacy 640x384 tilemaps and overlays stay hidden to eliminate invisible walls and sharp seams.",
+    "Every spawn, interactable, Veldora seal circle, visible corridor creature, and exit is verified via BFS walkability."
+  ],
+  "areas": [
+    {
+      "id": "cave_awakening",
+      "background": "assets/sprites/backgrounds/cave_awakening_expanded_background_v3.png",
+      "worldOffset": { "x": 0, "y": 0 },
+      "targetGrid": {
+        "cols": 30,
+        "rows": 20,
+        "width": 960,
+        "height": 640
+      },
+      "legacyGrid": {
+        "cols": 20,
+        "authoredPlayableRows": 12,
+        "width": 640,
+        "height": 384
+      },
+      "legacyTranslation": {
+        "x": 96,
+        "y": -32
+      },
+      "migratedAnchors": [
+        { "id": "player_spawn", "from": { "x": 80, "y": 208 }, "to": { "x": 176, "y": 176 } },
+        { "id": "shallow_water", "from": { "x": 48, "y": 240 }, "to": { "x": 144, "y": 208 } },
+        { "id": "cave_hipokute_patch", "from": { "x": 144, "y": 240 }, "to": { "x": 240, "y": 208 } },
+        { "id": "cave_crystal_cyan", "from": { "x": 112, "y": 336 }, "to": { "x": 208, "y": 304 } },
+        { "id": "mineral_vein", "from": { "x": 336, "y": 272 }, "to": { "x": 432, "y": 240 } },
+        { "id": "magicule_cluster", "from": { "x": 592, "y": 336 }, "to": { "x": 688, "y": 304 } },
+        { "id": "cave_crystal_vein_1", "from": { "x": 528, "y": 464 }, "to": { "x": 624, "y": 432 } },
+        { "id": "vibrating_wall", "from": { "x": 592, "y": 496 }, "to": { "x": 688, "y": 464 } },
+        { "id": "cave_gallery_exit", "from": { "x": 656, "y": 560 }, "to": { "x": 752, "y": 528 } }
+      ],
+      "authoredLandmarks": [
+        { "id": "awakening_crystal_pool", "x": 176, "y": 176, "role": "awakening pool spawn and hipokute discovery" },
+        { "id": "awakening_central_cavern", "x": 432, "y": 240, "role": "central diagonal hex floor" },
+        { "id": "awakening_purple_spore_alcove", "x": 688, "y": 304, "role": "east purple crystal magicule branch" },
+        { "id": "awakening_purple_exit_tunnel", "x": 752, "y": 528, "role": "top-right purple tunnel exit toward cave_gallery" }
+      ],
+      "routeContract": [
+        "Awakening spawn reaches cave_gallery_exit cleanly along the diagonal stone gallery.",
+        "Every crystal, water spring, hipokute herb, and mineral vein sits inside walkable hex tiles."
+      ]
+    },
+    {
+      "id": "cave_gallery",
+      "background": "assets/sprites/backgrounds/cave_gallery_expanded_background_v3.png",
+      "worldOffset": { "x": 1400, "y": 0 },
+      "targetGrid": {
+        "cols": 20,
+        "rows": 24,
+        "width": 640,
+        "height": 768
+      },
+      "legacyGrid": {
+        "cols": 10,
+        "rows": 16,
+        "width": 320,
+        "height": 512
+      },
+      "legacyTranslation": {
+        "x": 32,
+        "y": -352
+      },
+      "migratedAnchors": [
+        { "id": "player_spawn", "from": { "x": 176, "y": 432 }, "to": { "x": 208, "y": 80 } }
+      ],
+      "authoredLandmarks": [
+        { "id": "gallery_south_approach", "x": 208, "y": 80, "role": "bottom-left entry tunnel facing Veldora chamber" },
+        { "id": "gallery_veldora_seal", "x": 240, "y": 544, "role": "center of giant purple seal rune circle" },
+        { "id": "gallery_east_gauntlet_corridor", "x": 448, "y": 400, "role": "winding east tunnel guarded by visible cave creatures" },
+        { "id": "gallery_forest_exit_route", "x": 496, "y": 112, "role": "bottom-right cave threshold toward Jura Forest" }
+      ],
+      "routeContract": [
+        "Arrival at bottom-left ascends straight into the purple rune circle where Veldora rests.",
+        "Post-Veldora route branches east through the winding corridor past 5 visible creatures.",
+        "Forest threshold at bottom-right activates cleanly after the corridor."
+      ]
+    }
+  ],
+  "activationGate": {
+    "task": 25,
+    "activated": true,
+    "requiredBeforeLive": [
+      "Author cell-level walkable masks and wall spans against the two target grids.",
+      "Validate every migrated anchor and authored landmark on a walkable cell.",
+      "Define reciprocal transition spawns between cave_awakening and cave_gallery.",
+      "Verify camera clamp without exposing transparent exterior.",
+      "Synchronize scenes and runtime scripts."
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "name": "battle_predator_engulf_30f",
+  "loop": false,
+  "curveType": "LINEAR",
+  "durationsMs": [
+    200,
+    200,
+    200,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    125,
+    125,
+    125,
+    200,
+    200,
+    100,
+    100,
+    100,
+    100
+  ],
+  "frames": [
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_01.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_02.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_03.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_04.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_05.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_06.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_07.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_08.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_09.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_10.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_11.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_12.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_13.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_14.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_15.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_16.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_17.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_18.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_19.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_20.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_21.png"
+    },
+    {
+      "duration": 0.125,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_22.png"
+    },
+    {
+      "duration": 0.125,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_23.png"
+    },
+    {
+      "duration": 0.125,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_24.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_25.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_26.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_27.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_28.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_29.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/vfx/battle_predator_30f/battle_predator_30.png"
+    }
+  ]
+}

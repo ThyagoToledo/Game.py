@@ -1,0 +1,301 @@
+{
+  "version": 2,
+  "battleId": "dire_wolf_leader",
+  "visualSetId": "dire_wolf_leader_hud_polish_v1",
+  "status": "runtime_functional_pass_visual_persistence_fix_pending_retest",
+  "sceneName": "JuraForestScene",
+  "canvas": {
+    "objectName": "BattleHudCanvas",
+    "sortingOrder": 80,
+    "initiallyVisible": false,
+    "referenceViewport": { "width": 1280, "height": 720 },
+    "minimumViewport": { "width": 640, "height": 512 },
+    "safeMargin": 24,
+    "backgroundDimmer": {
+      "color": "#07111CB8",
+      "maximumOpacity": 0.72,
+      "invariant": "The Jura forest remains readable behind the duel; never use an opaque black or gray screen."
+    }
+  },
+  "palette": {
+    "panel": "#0B1729E8",
+    "panelRaised": "#132A45F2",
+    "border": "#6FD9F5",
+    "textPrimary": "#F4F8FF",
+    "textMuted": "#A9BCD0",
+    "hp": "#E45A62",
+    "magicules": "#42CBE8",
+    "morale": "#E7B84C",
+    "intentDanger": "#FF704D",
+    "intentControl": "#9E7CFF",
+    "intentSocial": "#6FD58C",
+    "disabled": "#5E6878"
+  },
+  "layout": {
+    "wide": {
+      "playerPanel": { "x": 32, "y": 38, "width": 300, "height": 96 },
+      "leaderPanel": { "x": 948, "y": 38, "width": 300, "height": 112 },
+      "intentionPanel": { "x": 364, "y": 38, "width": 552, "height": 112 },
+      "reactionTrack": { "x": 320, "y": 172, "width": 640, "height": 68 },
+      "statusLine": { "x": 208, "y": 468, "width": 864, "height": 58 },
+      "commandDock": { "x": 40, "y": 604, "width": 1200, "height": 84 },
+      "commandArrangement": { "columns": 6, "rows": 1, "gap": 12, "maximumCellWidth": 184, "maximumCellHeight": 72 }
+    },
+    "compact": {
+      "playerPanel": { "x": 20, "y": 34, "width": 244, "height": 84 },
+      "leaderPanel": { "x": 376, "y": 34, "width": 244, "height": 96 },
+      "intentionPanel": { "x": 116, "y": 134, "width": 408, "height": 70 },
+      "reactionTrack": { "x": 96, "y": 210, "width": 448, "height": 48 },
+      "statusLine": { "x": 56, "y": 264, "width": 528, "height": 68 },
+      "commandDock": { "x": 24, "y": 338, "width": 592, "height": 150 },
+      "commandArrangement": { "columns": 3, "rows": 2, "gap": 8 }
+    }
+  },
+  "layoutSelection": {
+    "measuredEditorCanvas": { "width": 1176, "height": 712 },
+    "wideWhen": { "minimumWidth": 960, "minimumHeight": 600 },
+    "compactOtherwise": true,
+    "independentFromWorldMap": true,
+    "rule": "Choose from the live Canvas viewport when the duel opens. World-map dimensions do not select HUD layout. Clamp every widget to the safe margin and recompute after a viewport-size change."
+  },
+  "widgets": {
+    "dimmer": "BattleDimmer",
+    "playerPanel": "BattlePlayerPanel",
+    "leaderPanel": "BattleLeaderPanel",
+    "leaderPortrait": "BattleLeaderPortrait",
+    "hpBar": "BattleHpBar",
+    "magiculesBar": "BattleMagiculesBar",
+    "moraleBar": "BattleMoraleBar",
+    "phaseBadge": "BattlePhaseBadge",
+    "intentionPanel": "BattleIntentionPanel",
+    "intentionIcon": "BattleIntentionIcon",
+    "intentionLabel": "BattleIntentionLabel",
+    "reactionTrack": "BattleReactionTrack",
+    "reactionMarker": "BattleReactionMarker",
+    "reactionPrompt": "BattleReactionPrompt",
+    "reactionResult": "BattleReactionResult",
+    "statusLine": "BattleStatusLine",
+    "resultPanel": "BattleResultPanel",
+    "retryButton": "BattleRetryButton"
+  },
+  "commands": [
+    {
+      "command": "ANALYZE",
+      "objectName": "BattleCommandAnalyze",
+      "label": "Analisar",
+      "shortcut": "1",
+      "icon": "assets/sprites/ability_great_sage.png",
+      "actionData": "signal:TENSURA_BATTLE_COMMAND_ANALYZE",
+      "visualRole": "control"
+    },
+    {
+      "command": "WATER_BLADE",
+      "objectName": "BattleCommandWaterBlade",
+      "label": "Hidrolamina",
+      "shortcut": "2",
+      "icon": "assets/sprites/ability_hydrolance.png",
+      "actionData": "signal:TENSURA_BATTLE_COMMAND_WATER_BLADE",
+      "visualRole": "attack"
+    },
+    {
+      "command": "DEFEND",
+      "objectName": "BattleCommandDefend",
+      "label": "Defender",
+      "shortcut": "3",
+      "icon": "assets/sprites/ui/battle/commands/battle_command_defend_v1.png",
+      "actionData": "signal:TENSURA_BATTLE_COMMAND_DEFEND",
+      "visualRole": "reaction"
+    },
+    {
+      "command": "GOBLIN_SUPPORT",
+      "objectName": "BattleCommandGoblinSupport",
+      "label": "Apoio Goblin",
+      "shortcut": "4",
+      "icon": "assets/sprites/ui/battle/commands/battle_command_goblin_support_v1.png",
+      "actionData": "signal:TENSURA_BATTLE_COMMAND_GOBLIN_SUPPORT",
+      "visualRole": "support"
+    },
+    {
+      "command": "PREDATOR",
+      "objectName": "BattleCommandPredator",
+      "label": "Predador",
+      "shortcut": "5",
+      "icon": "assets/sprites/ability_predator.png",
+      "actionData": "signal:TENSURA_BATTLE_COMMAND_PREDATOR",
+      "visualRole": "finisher"
+    },
+    {
+      "command": "NEGOTIATE",
+      "objectName": "BattleCommandNegotiate",
+      "label": "Negociar",
+      "shortcut": "6",
+      "icon": "assets/sprites/ui/battle/commands/battle_command_negotiate_v1.png",
+      "actionData": "signal:TENSURA_BATTLE_COMMAND_NEGOTIATE",
+      "visualRole": "social"
+    }
+  ],
+  "intentionVisuals": {
+    "bite": {
+      "sprite": "assets/sprites/ui/battle/dire_wolf_telegraph_bite_v1.png",
+      "animation": "dire_wolf_telegraph_bite_pulse_v1",
+      "shape": "double_chevron"
+    },
+    "pack_call": {
+      "sprite": "assets/sprites/ui/battle/dire_wolf_telegraph_pack_call_v1.png",
+      "animation": "dire_wolf_telegraph_pack_call_pulse_v1",
+      "shape": "concentric_ring"
+    },
+    "charge": {
+      "sprite": "assets/sprites/ui/battle/dire_wolf_telegraph_charge_v1.png",
+      "animation": "dire_wolf_telegraph_charge_pulse_v1",
+      "shape": "falling_wedge"
+    }
+  },
+  "reactionGrades": {
+    "PERFECT": {
+      "label": "PERFEITO",
+      "color": "#72F6FF",
+      "shape": "four_point_star",
+      "motion": "snap_and_ring"
+    },
+    "GOOD": {
+      "label": "BOM",
+      "color": "#75DC8B",
+      "shape": "closed_ring",
+      "motion": "short_pulse"
+    },
+    "EARLY": {
+      "label": "CEDO DEMAIS",
+      "color": "#F2C14E",
+      "shape": "left_chevrons",
+      "motion": "pull_left"
+    },
+    "LATE": {
+      "label": "TARDE DEMAIS",
+      "color": "#F08A4B",
+      "shape": "right_chevrons",
+      "motion": "push_right"
+    },
+    "NONE": {
+      "label": "SEM REACAO",
+      "color": "#A4AAB5",
+      "shape": "broken_ring",
+      "motion": "fade_down"
+    }
+  },
+  "actionPresentation": {
+    "ANALYZE": ["great_sage_scan", "intent_reveal", "weakness_or_condition_badge"],
+    "WATER_BLADE": ["rimuru_anticipation", "battle_hydrolamina_v1", "leader_hit_reaction", "recovery"],
+    "DEFEND": ["charge_telegraph", "battle_dire_wolf_strike_v1", "battle_guard_reaction_v1", "grade_result"],
+    "GOBLIN_SUPPORT": ["goblin_rally_cue", "preparation_effect", "leader_or_party_reaction", "recovery"],
+    "PREDATOR": ["rimuru_predator_cast", "vfx_predator_absorption", "leader_resolution_reaction", "result"],
+    "NEGOTIATE": ["command_lowered", "leader_hesitation", "surrender_reaction", "result"]
+  },
+  "accessibility": {
+    "focusOrder": [
+      "BattleCommandAnalyze",
+      "BattleCommandWaterBlade",
+      "BattleCommandDefend",
+      "BattleCommandGoblinSupport",
+      "BattleCommandPredator",
+      "BattleCommandNegotiate",
+      "BattleRetryButton"
+    ],
+    "minimumHitTarget": { "width": 72, "height": 52 },
+    "maximumCommandTarget": { "width": 184, "height": 72 },
+    "requirements": [
+      "Every command remains available by keyboard and mouse.",
+      "Disabled commands keep their icon and label visible and expose the unmet condition.",
+      "Reaction grades use word, color, shape and motion; color is never the only cue.",
+      "ACTION and REACTION lock command focus until the presentation completes.",
+      "The old menu and debug shortcuts remain hidden while the duel canvas is visible."
+    ]
+  },
+  "presenterBinding": {
+    "selection": "Choose exactly once when the duel opens.",
+    "persistentObject": "BattleHudCanvas",
+    "missingPersistentObject": "volatile_fallback",
+    "invalidPersistentObject": "fail_with_diagnostic",
+    "requiredWidgets": [
+      "BattlePlayerPanel",
+      "BattleLeaderPanel",
+      "BattleIntentionPanel",
+      "BattleReactionTrack",
+      "BattleStatusLine",
+      "BattleResultPanel",
+      "BattleRetryButton",
+      "BattleCommandAnalyze",
+      "BattleCommandWaterBlade",
+      "BattleCommandDefend",
+      "BattleCommandGoblinSupport",
+      "BattleCommandPredator",
+      "BattleCommandNegotiate"
+    ],
+    "invariant": "A present but incomplete persistent canvas is a scene contract error; never hide it by constructing the volatile fallback."
+  },
+  "outcomeActions": {
+    "retry": {
+      "objectName": "BattleRetryButton",
+      "label": "TENTAR NOVAMENTE",
+      "actionData": "signal:TENSURA_BATTLE_RETRY",
+      "allowedWhen": "RESULT and DEFEAT",
+      "effect": "Finish the defeated duel once and return control to GameFlowController; never create a second BattleSimulation inside the HUD."
+    }
+  },
+  "integrationGate": {
+    "requiredTasks": [21, 23],
+    "sceneSyncOwner": "Codex",
+    "runtimeOwner": "Claude",
+    "conditions": [
+      "Do not attach or save BattleHudCanvas before the isolated-save launcher is accepted.",
+      "Claude consumes semantic object names and actionData without editing PNG, Canvas, scene or .ignis.",
+      "Codex synchronizes the persistent Canvas only after the BattleDirector presenter contract compiles.",
+      "Natural victory, surrender, defeat and retry each leave the canvas in one deterministic state."
+    ],
+    "sceneSync": {
+      "date": "2026-08-01",
+      "objectId": "2b379549-1fa7-4a11-b2c1-31bf6de492df",
+      "objectCountBefore": 16,
+      "objectCountAfter": 17,
+      "widgetCount": 32,
+      "canvasMeasured": { "width": 1176, "height": 712 },
+      "initiallyVisible": false,
+      "staticValidation": "validate_scene_ok",
+      "runtimeValidation": "functional_pass_visual_and_persistence_retest_pending",
+      "runtimeEvidence": {
+        "persistentPresenter": true,
+        "viewportsObserved": [
+          { "width": 1176, "height": 712, "layout": "wide" },
+          { "width": 1390, "height": 892, "layout": "wide" }
+        ],
+        "inputLock": "second command rejected in ACTION and REACTION",
+        "reactionGradeObserved": "PERFECT with word, shape and motion",
+        "defeatObservedAtTurn": 6,
+        "retry": "first click delivered completion once; second click hit no widget",
+        "sceneAfterStop": "no transform/object diff and validate_scene OK",
+        "realSaveHashes": "unchanged",
+        "openGates": [
+          "restore authored widget state before persistent UI can be serialized",
+          "cap wide command buttons to 184x72",
+          "keep intention copy inside its panel",
+          "repeat visual smoke with translucent BattleDimmer"
+        ]
+      },
+      "rebuild": {
+        "reason": "runtime layout was serialized into the original persistent canvas",
+        "canonicalWidgetCount": 32,
+        "authoredBounds": "compact_640x512",
+        "dimmerColor": "#07111CB8",
+        "temporaryBackupObject": "BattleHudCanvas_CorruptedBackup",
+        "backupRemoval": "only after the corrected runtime smoke passes"
+      }
+    }
+  },
+  "invariants": [
+    "BattleSimulation and ReactionWindow remain the source of combat truth.",
+    "One input produces one command calculation.",
+    "The leader portrait, map actor and reaction sprites refer to the same narrative actor.",
+    "The forest background remains visible and no opaque full-screen placeholder is introduced.",
+    "No runtime object is spawned twice when retrying, skipping or reloading."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "items": {
+    "hipokute_herb": {
+      "id": "hipokute_herb",
+      "name": "Erva Hipokute",
+      "category": "Erva Curativa",
+      "icon": "assets/ui/icon_item_hipokute.png",
+      "consumable": true,
+      "useLabel": "Processar Pocao [E]",
+      "useFeedback": "Grande Sabio sintetizou Pocao Completa de Hipokute no Estomago.",
+      "description": "Erva rara rica em magiculas puras. Base para pocoes de regeneracao completa na caverna e para os feridos de Tempest."
+    },
+    "magisteel_ore": {
+      "id": "magisteel_ore",
+      "name": "Minerio Magisteel",
+      "category": "Material de Forja",
+      "icon": "assets/ui/icon_item_magisteel.png",
+      "consumable": false,
+      "useLabel": "Material de Forja",
+      "useFeedback": "Armazenado em seguranca. Sera valioso nas oficinas de Dwargon e Tempest.",
+      "description": "Minerio metalico saturado por magiculas ancestrais. Ideal para armas e escudos na forja de Kaijin."
+    },
+    "magicule_crystal": {
+      "id": "magicule_crystal",
+      "name": "Cristal de Magiculas",
+      "category": "Energia Pura",
+      "icon": "assets/ui/icon_item_magicule.png",
+      "consumable": true,
+      "useLabel": "Absorver Energia [E]",
+      "useFeedback": "Magiculas puras assimiladas! Reserva interna estabilizada.",
+      "description": "Aglomerado cristalizado da Caverna do Selo. Pode ser absorvido no Estomago para reforcar a energia de Rimuru."
+    },
+    "bat_fang": {
+      "id": "bat_fang",
+      "name": "Presa de Morcego",
+      "category": "Espolio (Predador)",
+      "icon": "assets/ui/icon_item_bat_fang.png",
+      "consumable": false,
+      "useLabel": "Registrado no Codex",
+      "useFeedback": "Habilidade adquirida: Ondas Supersonicas.",
+      "description": "Presa ressonante obtida ao englobar o Morcego Gigante com Predador."
+    },
+    "serpent_venom": {
+      "id": "serpent_venom",
+      "name": "Veneno de Serpente",
+      "category": "Espolio (Predador)",
+      "icon": "assets/ui/icon_item_serpent_venom.png",
+      "consumable": false,
+      "useLabel": "Registrado no Codex",
+      "useFeedback": "Habilidade adquirida: Bafo Venenoso.",
+      "description": "Glandula toxica analisada pelo Grande Sabio apos derrotar a Serpente Negra."
+    },
+    "lizard_scale": {
+      "id": "lizard_scale",
+      "name": "Escama de Lagarto",
+      "category": "Espolio (Predador)",
+      "icon": "assets/ui/icon_item_lizard_scale.png",
+      "consumable": false,
+      "useLabel": "Registrado no Codex",
+      "useFeedback": "Habilidade adquirida: Armadura Corporal.",
+      "description": "Placa densa do Lagarto Blindado, util para defesa e forja."
+    },
+    "centipede_carapace": {
+      "id": "centipede_carapace",
+      "name": "Carapaca de Centopeia",
+      "category": "Espolio (Predador)",
+      "icon": "assets/ui/icon_item_centipede_carapace.png",
+      "consumable": false,
+      "useLabel": "Registrado no Codex",
+      "useFeedback": "Habilidade adquirida: Bafo Paralisante.",
+      "description": "Segmento quitinoso da Centopeia Maligna armazenado no Estomago."
+    },
+    "spider_silk": {
+      "id": "spider_silk",
+      "name": "Fio de Aranha",
+      "category": "Espolio (Predador)",
+      "icon": "assets/ui/icon_item_spider_silk.png",
+      "consumable": false,
+      "useLabel": "Registrado no Codex",
+      "useFeedback": "Habilidade adquirida: Fio de Aco.",
+      "description": "Seda metalica da Aranha Negra com resistencia superior ao aco comum."
+    }
+  },
+  "nodes": {
+    "cave_hipokute_patch": {
+      "itemId": "hipokute_herb",
+      "quantity": 3,
+      "worldObjects": ["CaveHipokuteProp"]
+    },
+    "mineral_vein": {
+      "itemId": "magisteel_ore",
+      "quantity": 2,
+      "worldObjects": ["MineralVeinProp"]
+    },
+    "magicule_cluster": {
+      "itemId": "magicule_crystal",
+      "quantity": 2,
+      "worldObjects": ["MagiculeClusterProp"]
+    },
+    "cave_crystal_cyan": {
+      "itemId": "magicule_crystal",
+      "quantity": 2,
+      "worldObjects": ["CaveCrystalCyanProp"]
+    },
+    "cave_crystal_vein_1": {
+      "itemId": "magicule_crystal",
+      "quantity": 1,
+      "worldObjects": ["CaveCrystalVeinDecor"]
+    },
+    "cave_gallery_crystal_vein": {
+      "itemId": "magisteel_ore",
+      "quantity": 2,
+      "worldObjects": ["CaveGalleryCrystalVeinDecor"]
+    },
+    "jura_medicinal_herb": {
+      "itemId": "hipokute_herb",
+      "quantity": 3,
+      "worldObjects": ["JuraHerbProp"]
+    }
+  }
+}

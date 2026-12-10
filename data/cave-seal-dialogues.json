@@ -1,0 +1,200 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_crystal",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Cristal com alta concentracao de magiculas absorvido pelo Predador e armazenado no Estomago. Abra com [I] para reforcar sua energia." }
+      ]
+    },
+    {
+      "id": "dlg_crystal_vein",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Veio cristalino absorvido pelo Predador! Grande Sabio armazenou as magiculas e minerais purificados no Estomago." }
+      ]
+    },
+    {
+      "id": "dlg_water",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Agua pura, compativel com a fisiologia atual. Nenhum risco de contaminacao." }
+      ]
+    },
+    {
+      "id": "dlg_cave_hipokute",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Ervas Hipokute armazenadas no Estomago. Base para pocoes de recuperacao completa. Pressione [I] para abrir o inventario." }
+      ]
+    },
+    {
+      "id": "dlg_vein",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Minerio de Magisteel analisado e guardado no Estomago. Sera valioso na forja de Dwargon. Pressione [I] para inspecionar." }
+      ]
+    },
+    {
+      "id": "dlg_wall",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Vibracao de baixa frequencia alem desta parede. Uma presenca se move la dentro." }
+      ]
+    },
+    {
+      "id": "dlg_magicule",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Cristais de Magiculas armazenados no Estomago. Abra o inventario com [I] para absorver ou consultar." }
+      ]
+    },
+    {
+      "id": "dlg_gallery_seal",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Uma barreira imensa esta adiante. Sua origem excede qualquer registro conhecido." },
+        { "speaker": "Grande Sabio", "text": "Recomendo cautela. Algo do outro lado esta desperto." }
+      ]
+    },
+    {
+      "id": "dlg_cave_exit",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Passagem para a superficie detectada. Ar fresco e luz solar atravessam a abertura." },
+        { "speaker": "Grande Sabio", "text": "Converse com o ser junto ao selo ao sul antes de cruzar a saida." }
+      ]
+    },
+    {
+      "id": "dlg_jura_wolf_tracks",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Pegadas profundas de Lobos Terriveis cercam a trilha ao norte em formacao de ataque." }
+      ]
+    },
+    {
+      "id": "dlg_jura_herb",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Erva medicinal Hipokute coletada na trilha. Sera util para tratar os feridos da vila." }
+      ]
+    },
+    {
+      "id": "dlg_goblin_scout_camp",
+      "lines": [
+        { "speaker": "Goblin", "text": "Viajante abencoado! Nossa aldeia fica logo ao norte desta estrada, mas os Lobos Terriveis vao nos atacar!" },
+        { "speaker": "Goblin", "text": "Siga pela trilha ao norte ate os portoes. O Anciao organiza a defesa e precisa da sua forca!" }
+      ]
+    },
+    {
+      "id": "dlg_forest_path_north",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "A estrada ao norte conduz diretamente a entrada sul da Aldeia Goblin." }
+      ]
+    },
+    {
+      "id": "dlg_village_road_locked",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Recomendo falar primeiro com o batedor goblin na clareira a leste antes de seguir pela estrada." }
+      ]
+    },
+    {
+      "id": "dlg_scout_village_pre",
+      "lines": [
+        { "speaker": "Batedor Goblin", "text": "Vigiaremos a cerca ate o ultimo instante, Senhor! Escolha ate duas defesas e avance pelo portao norte." }
+      ]
+    },
+    {
+      "id": "dlg_scout_village_post",
+      "lines": [
+        { "speaker": "Batedor Goblin", "text": "Com Ranga patrulhando a fronteira, os moradores dormem tranquilos pela primeira vez em semanas!" }
+      ]
+    },
+    {
+      "id": "dlg_goblin_elder_threat",
+      "lines": [
+        { "speaker": "Anciao Goblin", "text": "Grande Senhor Rimuru! Nossos batedores confirmaram que o Lider dos Lobos atacara esta noite!" },
+        { "speaker": "Anciao Goblin", "text": "Prepare ate 2 defesas (palicada ao sul, tochas a oeste ou isca a leste) e enfrente-o pelo portao norte!" }
+      ]
+    },
+    {
+      "id": "dlg_goblin_elder_welcome",
+      "lines": [
+        { "speaker": "Anciao Goblin", "text": "Grande Senhor Rimuru! Gracas a sua lideranca e a alianca com Ranga, nossa vila renasceu!" },
+        { "speaker": "Anciao Goblin", "text": "Reuni nosso relatorio de reconstrucao para iniciarmos o Conselho de Tempest." }
+      ]
+    },
+    {
+      "id": "dlg_goblin_elder_welcome_predator",
+      "lines": [
+        { "speaker": "Anciao Goblin", "text": "Grande Senhor Rimuru! Todos testemunharam o poder do Predador e a submissao imediata de Ranga!" },
+        { "speaker": "Anciao Goblin", "text": "Com a aura da matilha sob seu comando, a seguranca do Conselho de Tempest esta garantida." }
+      ]
+    },
+    {
+      "id": "dlg_goblin_elder_welcome_negotiated",
+      "lines": [
+        { "speaker": "Anciao Goblin", "text": "Grande Senhor Rimuru! Sua diplomacia poupou vidas e uniu lobos e goblins sem rancor!" },
+        { "speaker": "Anciao Goblin", "text": "Preparei o relatorio do pacto para abrirmos os projetos do Conselho de Tempest." }
+      ]
+    },
+    {
+      "id": "dlg_palisade_inspect",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Barreira defensiva inspecionada. As preparacoes reduziram os danos a estrutura." }
+      ]
+    },
+    {
+      "id": "dlg_tents_inspect",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Tendas da aldeia protegidas. Moradores aguardam orientacoes em seguranca." }
+      ]
+    },
+    {
+      "id": "dlg_village_board_pre_duel",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Quadro de Projetos de Tempest. Os planos serao deliberados apos conter o Lider dos Lobos ao norte." }
+      ]
+    },
+    {
+      "id": "dlg_village_board",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Quadro de Projetos de Tempest pronto! Abrindo deliberacao do Conselho." }
+      ]
+    },
+    {
+      "id": "dlg_ranga_allegiance",
+      "lines": [
+        { "speaker": "Ranga", "text": "Mestre Rimuru! Minha matilha vigiara esta vila e seguira seu comando com orgulho." },
+        { "speaker": "Grande Sabio", "text": "Laco de lealdade com Ranga confirmado e estavel." }
+      ]
+    },
+    {
+      "id": "dlg_ranga_allegiance_predator",
+      "lines": [
+        { "speaker": "Ranga", "text": "Mestre! A presenca de meu pai permanece em voce atraves do Predador. Minha vida e toda a matilha pertencem a Tempest!" },
+        { "speaker": "Grande Sabio", "text": "Habilidades herdadas do Lider da Matilha (Coercao e Olfato Agucado) sincronizadas com a guarda de Ranga." }
+      ]
+    },
+    {
+      "id": "dlg_ranga_allegiance_negotiated",
+      "lines": [
+        { "speaker": "Ranga", "text": "Meu pai me confiou esta guarda em sinal do pacto. Protegeremos cada goblin ao seu lado, Mestre Rimuru!" },
+        { "speaker": "Grande Sabio", "text": "Alianca diplomatica integral confirmada: zero baixas e cooperacao maxima da matilha." }
+      ]
+    },
+    {
+      "id": "dlg_prep_entrance",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Defesa: Reforcar Entrada — Estacas na palicada absorvem o impacto das investidas na batalha." }
+      ]
+    },
+    {
+      "id": "dlg_prep_flank",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Defesa: Iluminar Flanco — Tochas ampliam a visibilidade noturna e aumentam o impacto na moral do Lider ao defender." }
+      ]
+    },
+    {
+      "id": "dlg_prep_bait",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "Defesa: Isca Controlada — Desgasta a matilha antes do duelo e reduz o HP inicial do Lider em combate." }
+      ]
+    },
+    {
+      "id": "dlg_village_boss_gate",
+      "lines": [
+        { "speaker": "Grande Sabio", "text": "O Lider dos Lobos Terriveis aproxima-se pela clareira ao norte. Preparando embate!" }
+      ]
+    }
+  ]
+}

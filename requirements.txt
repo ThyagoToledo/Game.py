@@ -1,0 +1,8 @@
+# Runtime (desktop and Pygbag WebAssembly)
+pygame-ce==2.5.8
+
+# Build, lint, and test tooling (desktop/CI only; never bundled into web runtime)
+pygbag==0.9.3
+pytest==9.2.0
+Pillow==13.0.0
+ruff==0.17.7

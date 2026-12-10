@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "sequenceId": "dire_wolf_resolution",
+  "locale": "pt-BR",
+  "dialogueIsOriginal": true,
+  "storyGate": "after_dire_wolf_duel_victory",
+  "skippableAfterSeconds": 0.5,
+  "finalEvent": "dire_wolf_resolution_complete",
+  "participants": {
+    "rimuru": { "displayName": "Rimuru", "portraitSetId": "rimuru_slime_dialogue_v1" },
+    "dire_wolf_leader": { "displayName": "Lider dos Lobos", "portraitSetId": "dire_wolf_leader_portrait_v1" },
+    "great_sage": { "displayName": "Grande Sabio", "portraitSetId": null },
+    "ranga": { "displayName": "Ranga", "portraitSetId": "ranga_loyal" }
+  },
+  "rules": {
+    "advanceAction": "INTERACT",
+    "environmentContinuesDuringDialogue": false,
+    "greatSageUsesCyanIndicatorInsteadOfPortrait": true,
+    "skipUsesSameFinalizerAsFullPlayback": true,
+    "maxVisibleLines": 3
+  },
+  "beats": [
+    {
+      "id": "leader_staggers",
+      "cameraCue": "battle_arena_wide_after_impact",
+      "audioCues": ["boss_warning"],
+      "loopClips": ["dire_wolf_leader_idle"],
+      "autoDurationSeconds": 0.8,
+      "lines": [
+        {
+          "id": "dwr_001",
+          "speaker": "great_sage",
+          "portrait": null,
+          "text": "A hostilidade caiu. O lider ainda pode escolher entre fugir e ouvir."
+        }
+      ]
+    },
+    {
+      "id": "ranga_arrives",
+      "cameraCue": "forest_edge_low_wide",
+      "oneShotClips": ["cutscene_ranga_arrival_canon_v2"],
+      "audioCues": ["ranga_call"],
+      "lines": [
+        {
+          "id": "dwr_002",
+          "speaker": "ranga",
+          "portrait": "loyal",
+          "text": "Pai! Sua forca encontrou alguem que nao recuou."
+        },
+        {
+          "id": "dwr_003",
+          "speaker": "rimuru",
+          "portrait": "friendly",
+          "text": "Ele lutou para proteger os seus. Nao vou transformar essa vitoria em vinganca."
+        }
+      ]
+    },
+    {
+      "id": "wolf_surrenders",
+      "cameraCue": "two_subject_medium_with_pack_depth",
+      "eventsOnEnter": ["dire_wolf_leader_lower_head", "pack_weapons_lower"],
+      "lines": [
+        {
+          "id": "dwr_004",
+          "speaker": "dire_wolf_leader",
+          "portrait": "exhausted",
+          "text": "A matilha reconhece sua decisao. Diga o que espera de nos."
+        },
+        {
+          "id": "dwr_005",
+          "speaker": "rimuru",
+          "portrait": "determined",
+          "text": "Protejam os goblins e parem de atacar quem nao pode se defender. Em troca, terao um lugar."
+        },
+        {
+          "id": "dwr_006",
+          "speaker": "great_sage",
+          "portrait": null,
+          "text": "Acordo aceito. Probabilidade de cooperacao: suficiente para iniciar uma alianca."
+        }
+      ],
+      "eventsAfterLastLine": ["ranga_alliance_ready"]
+    },
+    {
+      "id": "forest_handoff",
+      "cameraCue": "match_goblin_village_exploration_rig",
+      "audioCues": ["tempest_forest_theme_fade_in"],
+      "eventsOnEnter": ["dire_wolf_resolution_complete"],
+      "autoDurationSeconds": 0.6,
+      "lines": []
+    }
+  ],
+  "routeBranches": {
+    "PREDATOR": [
+      {
+        "id": "leader_staggers",
+        "autoDurationSeconds": 0.9,
+        "lines": [
+          {
+            "id": "dwr_pred_001",
+            "speaker": "great_sage",
+            "portrait": null,
+            "text": "Absorcao via Predador concluida. Habilidades herdadas do Lider: Coercao e Olfato Agucado."
+          }
+        ]
+      },
+      {
+        "id": "ranga_arrives",
+        "lines": [
+          {
+            "id": "dwr_pred_002",
+            "speaker": "ranga",
+            "portrait": "loyal",
+            "text": "Meu pai...! A aura dele ecoa dentro de voce!"
+          },
+          {
+            "id": "dwr_pred_003",
+            "speaker": "rimuru",
+            "portrait": "determined",
+            "text": "Ele lutou ate o fim pela matilha. Se quiserem sobreviver, abaixem as presas e sigam minhas ordens."
+          }
+        ]
+      },
+      {
+        "id": "wolf_surrenders",
+        "lines": [
+          {
+            "id": "dwr_pred_004",
+            "speaker": "ranga",
+            "portrait": "loyal",
+            "text": "Pelo poder que absorveu nosso lider... eu, filho dele, juro submissao absoluta a voce, Mestre!"
+          },
+          {
+            "id": "dwr_pred_005",
+            "speaker": "rimuru",
+            "portrait": "friendly",
+            "text": "Entao levantem-se. A partir de hoje, voces protegem a aldeia goblin ao meu lado."
+          },
+          {
+            "id": "dwr_pred_006",
+            "speaker": "great_sage",
+            "portrait": null,
+            "text": "Submissao integral registrada: matilha sob comando direto de Rimuru (Rota Predador)."
+          }
+        ]
+      },
+      {
+        "id": "forest_handoff",
+        "autoDurationSeconds": 0.6,
+        "lines": []
+      }
+    ],
+    "NEGOTIATED": [
+      {
+        "id": "leader_staggers",
+        "autoDurationSeconds": 0.8,
+        "lines": [
+          {
+            "id": "dwr_neg_001",
+            "speaker": "great_sage",
+            "portrait": null,
+            "text": "Tregua diplomatica confirmada. O Lider manteve a vida e baixou as garras sem baixas."
+          }
+        ]
+      },
+      {
+        "id": "ranga_arrives",
+        "lines": [
+          {
+            "id": "dwr_neg_002",
+            "speaker": "ranga",
+            "portrait": "loyal",
+            "text": "Pai! Voce aceitou a proposta de um slime sem derramar mais sangue?"
+          },
+          {
+            "id": "dwr_neg_003",
+            "speaker": "dire_wolf_leader",
+            "portrait": "exhausted",
+            "text": "Ele provou honra e controle na batalha, filho. Ouca o pacto."
+          }
+        ]
+      },
+      {
+        "id": "wolf_surrenders",
+        "lines": [
+          {
+            "id": "dwr_neg_004",
+            "speaker": "rimuru",
+            "portrait": "friendly",
+            "text": "Ninguem precisa morrer hoje. Protejam os goblins e dividiremos territorio, caca e reconstrucao."
+          },
+          {
+            "id": "dwr_neg_005",
+            "speaker": "ranga",
+            "portrait": "loyal",
+            "text": "Se meu pai confia em sua palavra, serei o primeiro guarda desta alianca!"
+          },
+          {
+            "id": "dwr_neg_006",
+            "speaker": "great_sage",
+            "portrait": null,
+            "text": "Pacto Diplomatico selado: cooperacao mutua sem baixas registrada em Tempest."
+          }
+        ]
+      },
+      {
+        "id": "forest_handoff",
+        "autoDurationSeconds": 0.6,
+        "lines": []
+      }
+    ],
+    "SUBDUED": [
+      {
+        "id": "leader_staggers",
+        "autoDurationSeconds": 0.8,
+        "lines": [
+          {
+            "id": "dwr_sub_001",
+            "speaker": "great_sage",
+            "portrait": null,
+            "text": "A hostilidade caiu em combate fisico. O lider esta exausto, mas vivo."
+          }
+        ]
+      },
+      {
+        "id": "ranga_arrives",
+        "lines": [
+          {
+            "id": "dwr_sub_002",
+            "speaker": "ranga",
+            "portrait": "loyal",
+            "text": "Pai! Sua forca encontrou alguem que nao recuou mesmo no ataque total."
+          },
+          {
+            "id": "dwr_sub_003",
+            "speaker": "rimuru",
+            "portrait": "friendly",
+            "text": "Ele lutou para proteger os seus. Nao vou transformar essa vitoria em vinganca."
+          }
+        ]
+      },
+      {
+        "id": "wolf_surrenders",
+        "lines": [
+          {
+            "id": "dwr_sub_004",
+            "speaker": "dire_wolf_leader",
+            "portrait": "exhausted",
+            "text": "A matilha reconhece sua forca. Meu filho servira ao seu lado se poupar os jovens lobos."
+          },
+          {
+            "id": "dwr_sub_005",
+            "speaker": "rimuru",
+            "portrait": "determined",
+            "text": "Fechado. Protejam os goblins e terao um lugar seguro em nossa floresta."
+          },
+          {
+            "id": "dwr_sub_006",
+            "speaker": "great_sage",
+            "portrait": null,
+            "text": "Subjugacao concluida e juramento de lealdade estabelecido."
+          }
+        ]
+      },
+      {
+        "id": "forest_handoff",
+        "autoDurationSeconds": 0.6,
+        "lines": []
+      }
+    ]
+  }
+}

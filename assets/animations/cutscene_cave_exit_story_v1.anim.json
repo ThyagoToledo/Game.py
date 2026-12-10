@@ -1,0 +1,55 @@
+{
+  "curveType": "EASE_IN_OUT",
+  "frames": [
+    {
+      "duration": 0.45,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_01.png"
+    },
+    {
+      "duration": 0.35,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_02.png"
+    },
+    {
+      "duration": 0.4,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_03.png"
+    },
+    {
+      "duration": 0.3,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_04.png"
+    },
+    {
+      "duration": 0.35,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_05.png"
+    },
+    {
+      "duration": 0.35,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_06.png"
+    },
+    {
+      "duration": 0.35,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_07.png"
+    },
+    {
+      "duration": 0.45,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_08.png"
+    },
+    {
+      "duration": 0.4,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_09.png"
+    },
+    {
+      "duration": 0.5,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_10.png"
+    },
+    {
+      "duration": 0.55,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_11.png"
+    },
+    {
+      "duration": 0.6,
+      "sprite": "assets/sprites/cutscenes/cave_exit/cutscene_cave_exit_story_12.png"
+    }
+  ],
+  "loop": false,
+  "name": "cutscene_cave_exit_story_v1"
+}

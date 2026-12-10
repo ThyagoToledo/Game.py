@@ -1,0 +1,109 @@
+{
+  "version": 3,
+  "sceneName": "JuraForestScene",
+  "bootstrapObject": "JuraForestSceneBootstrap",
+  "visualSetId": "jura_forest_scene_v3",
+  "background": {
+    "objectName": "JuraForestBackgroundV2",
+    "sprite": "assets/sprites/backgrounds/jura_forest_approach_background_v2.png",
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 512,
+    "zIndex": -100
+  },
+  "expandedBackground": {
+    "status": "prepared_not_synced",
+    "source": "assets/source/jura_forest_scene/jura_forest_expanded_background_source_v3.png",
+    "sprite": "assets/sprites/backgrounds/jura_forest_expanded_background_v3.png",
+    "targetCells": {
+      "cols": 40,
+      "rows": 24,
+      "cellSize": 32
+    },
+    "targetPixels": {
+      "width": 1280,
+      "height": 768
+    },
+    "imageSpaceLandmarks": [
+      {
+        "id": "jura_cave_exit",
+        "role": "preserved arrival anchor",
+        "x": 640,
+        "y": 656
+      },
+      {
+        "id": "jura_stream_crossing",
+        "role": "navigation lesson and contextual collection",
+        "x": 400,
+        "y": 384
+      },
+      {
+        "id": "jura_contact_clearing",
+        "role": "goblin contact and duel stage",
+        "x": 1008,
+        "y": 256
+      },
+      {
+        "id": "jura_north_trail",
+        "role": "future village route within the current chapter",
+        "x": 640,
+        "y": 48
+      }
+    ],
+    "integrationGate": [
+      "Do not replace JuraForestBackgroundV2 before MCP task #25 updates the 40x24 logical map, semantic anchors, collision and camera bounds.",
+      "Migrate cave exit, arrival, goblin contact and duel positions by semantic anchor; do not assume one global pixel offset for the regenerated composition.",
+      "The background is presentation only and never defines collision.",
+      "Keep GoblinScoutNPC and DireWolfLeader unique and validate the duel safe area in both supported viewports."
+    ]
+  },
+  "actors": {
+    "player": {
+      "objectName": "Rimuru",
+      "spawnX": 320,
+      "spawnY": 152,
+      "zIndex": 30
+    },
+    "goblinScout": {
+      "objectName": "GoblinScoutNPC",
+      "x": 474,
+      "y": 270,
+      "zIndex": 35
+    },
+    "direWolfLeader": {
+      "objectName": "DireWolfLeader",
+      "x": 474,
+      "y": 270,
+      "zIndex": 40,
+      "initiallyVisible": false
+    }
+  },
+  "cutscene": {
+    "animation": "cutscene_cave_exit_story_v1",
+    "renderWidth": 640,
+    "renderHeight": 512,
+    "silentForestHoldSeconds": 2.0,
+    "goblinClips": [
+      "cutscene_goblin_scout_emerge_v3",
+      "cutscene_goblin_scout_alarm_v3",
+      "cutscene_goblin_scout_lower_weapons_v3",
+      "cutscene_goblin_scout_bow_v3"
+    ]
+  },
+  "battleVfx": {
+    "hydrolamina": "battle_hydrolamina_v1",
+    "guardReaction": "battle_guard_reaction_v1",
+    "wolfStrike": "battle_dire_wolf_strike_v1"
+  },
+  "invariants": [
+    "The cave remains in MainScene and exterior exploration starts in JuraForestScene.",
+    "Scene transition saves the campaign before loadScene and resumes from the destination bootstrap.",
+    "Cinematic completion and skip converge on the same idempotent forest state.",
+    "No dialogue is visible during the two-second forest silence hold.",
+    "Battle input is disabled while ACTION or REACTION presentation is playing.",
+    "The forest background and battle stage never reveal the main menu behind a dark overlay.",
+    "The expanded forest keeps cave exit, stream crossing and contact clearing as separate readable sectors.",
+    "The expanded background remains unsynchronized until the logical 40x24 map and save-anchor migration are accepted."
+  ]
+}

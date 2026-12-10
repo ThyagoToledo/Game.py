@@ -1,0 +1,48 @@
+{
+  "battleId": "dire_wolf_leader",
+  "title": "DUELO POR TURNOS - LIDER DA MATILHA",
+  "subtitle": "Leia a intencao, defenda no tempo certo e busque a rendicao.",
+  "timingMode": "strategic",
+  "reactionTelegraphSeconds": 1.1,
+  "timingModes": {
+    "strategic": { "scale": 1.0, "label": "Normal" },
+    "wide": { "scale": 1.6, "label": "Amplo" },
+    "story": { "scale": 0, "label": "Modo historia" }
+  },
+  "actionSeconds": {
+    "minimum": 0.6,
+    "ANALYZE": 0.7,
+    "WATER_BLADE": 1.1,
+    "DEFEND": 1.0,
+    "GOBLIN_SUPPORT": 0.9,
+    "PREDATOR": 1.3,
+    "NEGOTIATE": 1.2
+  },
+  "commands": [
+    { "key": "1", "command": "ANALYZE",        "label": "Analisar",          "hint": "Grande Sabio revela intencao e condicao de rendicao (nao gasta turno)." },
+    { "key": "2", "command": "WATER_BLADE",     "label": "Hidrolamina",       "hint": "Dano preciso e forte queda de moral. Custa 10 magiaules." },
+    { "key": "3", "command": "DEFEND",          "label": "Defender",          "hint": "Abre a janela de reacao; boa defesa reduz dano e abala a moral." },
+    { "key": "4", "command": "GOBLIN_SUPPORT",  "label": "Comando aos Goblins", "hint": "Apoio da aldeia conforme as preparacoes escolhidas." },
+    { "key": "5", "command": "PREDATOR",        "label": "Predador",          "hint": "So com o lider em ruptura de moral ou HP critico." },
+    { "key": "6", "command": "NEGOTIATE",       "label": "Negociar",          "hint": "So apos a ruptura de moral; encerra o duelo em rendicao." }
+  ],
+  "reaction": {
+    "prompt": "[ESPACO] REAGIR!",
+    "telegraph": "O lider se prepara para investir...",
+    "missed": "Sem reacao: o golpe acerta em cheio.",
+    "gradeLabels": {
+      "PERFECT": "PERFEITO",
+      "GOOD": "BOM",
+      "EARLY": "CEDO DEMAIS",
+      "LATE": "TARDE DEMAIS",
+      "NONE": "SEM REACAO"
+    }
+  },
+  "outcomes": {
+    "VICTORY_PREDATOR": "Predador absorveu o Lider da Matilha! Coercao e Olfato Agucado adquiridos.",
+    "VICTORY_SUBDUED": "O lider tomba exausto. A matilha hesita e observa o novo poder de Rimuru.",
+    "VICTORY_SURRENDER": "O herdeiro atravessa a matilha e baixa a cabeca: o futuro Ranga jura lealdade.",
+    "DEFEAT": "Rimuru recua para proteger a aldeia. Sera preciso outra estrategia.",
+    "IN_PROGRESS": ""
+  }
+}

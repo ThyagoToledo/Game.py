@@ -1,0 +1,159 @@
+{
+  "name": "cutscene_veldora_predator_30f",
+  "loop": false,
+  "curveType": "LINEAR",
+  "durationsMs": [
+    200,
+    200,
+    200,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    125,
+    125,
+    125,
+    200,
+    200,
+    100,
+    100,
+    100,
+    100
+  ],
+  "frames": [
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_01.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_02.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_03.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_04.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_05.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_06.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_07.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_08.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_09.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_10.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_11.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_12.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_13.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_14.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_15.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_16.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_17.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_18.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_19.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_20.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_21.png"
+    },
+    {
+      "duration": 0.125,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_22.png"
+    },
+    {
+      "duration": 0.125,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_23.png"
+    },
+    {
+      "duration": 0.125,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_24.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_25.png"
+    },
+    {
+      "duration": 0.2,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_26.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_27.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_28.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_29.png"
+    },
+    {
+      "duration": 0.1,
+      "sprite": "assets/sprites/cutscenes/predator_veldora_30f/predator_veldora_30.png"
+    }
+  ]
+}

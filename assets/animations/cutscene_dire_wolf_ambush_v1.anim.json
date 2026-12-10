@@ -1,0 +1,39 @@
+{
+  "name": "cutscene_dire_wolf_ambush_v1",
+  "loop": false,
+  "curveType": "EASE_IN_OUT",
+  "frames": [
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_01.png",
+      "duration": 0.35
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_02.png",
+      "duration": 0.35
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_03.png",
+      "duration": 0.45
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_04.png",
+      "duration": 0.45
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_05.png",
+      "duration": 0.4
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_06.png",
+      "duration": 0.45
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_07.png",
+      "duration": 0.45
+    },
+    {
+      "sprite": "assets/sprites/cutscenes/wolf_ambush/wolf_ambush_08.png",
+      "duration": 0.35
+    }
+  ]
+}
