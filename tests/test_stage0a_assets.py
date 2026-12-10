@@ -8,7 +8,8 @@ from pathlib import Path
 import pygame
 import pytest
 
-import main as probe_main
+from src.scenes import cave_probe_data as probe_main
+from src.scenes.probe_scene import CaveProbeScene
 
 GAMEPY_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = GAMEPY_ROOT / "assets"
@@ -224,23 +225,27 @@ def test_probe_save_missing_and_atomic_failure_preserves_prior(
     def fail_replace(_src: Path, _dst: Path) -> None:
         raise OSError("Simulated disk failure")
 
-    monkeypatch.setattr(probe_main.os, "replace", fail_replace)
+    monkeypatch.setattr(os, "replace", fail_replace)
     with pytest.raises(OSError, match="Simulated disk failure"):
         probe_main.write_probe_save(probe_main.ProbeSaveState(visits=99, x=0, y=0), save_file)
 
     assert probe_main.load_probe_save((176, 176), save_file) == first
 
 
-def test_cave_probe_app_headless_smoke(tmp_path: Path) -> None:
+def test_cave_probe_scene_headless_smoke(tmp_path: Path) -> None:
+    from src.engine.app import GameApp
+
     pygame.init()
     try:
-        screen = pygame.display.set_mode((probe_main.VIRTUAL_WIDTH, probe_main.VIRTUAL_HEIGHT))
+        app = GameApp(headless=True)
         save_file = tmp_path / "probe_save.json"
-        app = probe_main.CaveProbeApp(screen, save_path=save_file)
-        app.unlock_audio()
+        scene = CaveProbeScene(app, save_path=save_file)
+        app.push_scene(scene)
+        app.audio.unlock()
         app.update(0.016)
         app.render()
-        assert app.save_state.visits == 1
+        assert scene.save_state.visits == 1
         assert save_file.is_file()
+        app.pop_scene()
     finally:
         pygame.quit()
