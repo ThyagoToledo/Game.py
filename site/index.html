@@ -1,146 +1,269 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GamePy - Tensura: Caverna do Selo</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tensura GamePy — Caverna do Selo</title>
+    <link rel="icon" type="image/png" href="media/emblem_tempest_council.png">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-badge">TENSURA RPG</span>
-        <h1>GamePy — Caverna do Selo</h1>
-      </div>
-      <nav class="nav-tabs" aria-label="Menu principal">
-        <button type="button" class="tab-btn active" data-tab="play">Jogar</button>
-        <button type="button" class="tab-btn" data-tab="ranking">Ranking</button>
-        <button type="button" class="tab-btn" data-tab="howto">Como Jogar</button>
-      </nav>
-    </header>
+    <div class="backdrop-keyart" aria-hidden="true"></div>
+    <div class="backdrop-vignette" aria-hidden="true"></div>
+    <canvas id="magicule-canvas" aria-hidden="true"></canvas>
 
-    <main class="main-area">
-      <!-- Aba Jogar -->
-      <section id="tab-play" class="tab-panel active">
-        <div id="menu-card" class="card menu-card">
-          <h2>Aventure-se como Rimuru Slime</h2>
-          <p class="subtitle">
-            Port Python + pygame-ce rodando em WebAssembly direto no navegador, com save local persistente no IndexedDB.
-          </p>
-
-          <div class="menu-actions">
-            <button type="button" id="btn-continue" class="btn btn-gold" disabled>
-              Continuar (Save Local)
-            </button>
-            <button type="button" id="btn-play" class="btn btn-magicule">
-              Iniciar Jogo
-            </button>
-          </div>
-
-          <div class="save-tools">
-            <button type="button" id="btn-export-save" class="btn btn-secondary">
-              Exportar Save (.json)
-            </button>
-            <label class="btn btn-secondary file-label" for="input-import-save">
-              Importar Save (.json)
-              <input type="file" id="input-import-save" accept=".json,application/json" hidden />
-            </label>
-          </div>
-
-          <p id="save-status" class="status-note" aria-live="polite"></p>
-        </div>
-
-        <div id="stage-wrap" class="stage-wrap hidden">
-          <div id="loader-overlay" class="loader-overlay">
-            <div class="loader-box">
-              <p id="loader-status" class="loader-status">Preparando runtime WebAssembly...</p>
-              <div class="progress-track">
-                <div id="loader-bar" class="progress-bar" style="width: 0%;"></div>
-              </div>
-              <p id="loader-percent" class="loader-percent">0%</p>
+    <div class="shell-page">
+        <header class="topbar">
+            <div class="brand">
+                <img
+                    class="brand-crest pixel-sprite"
+                    src="media/emblem_tempest_council.png"
+                    data-sprite-frames="media/emblem_tempest_council.png,media/emblem_tempest_council_02.png,media/emblem_tempest_council_03.png,media/emblem_tempest_council_04.png"
+                    alt="Brasao de Tempest"
+                    width="34"
+                    height="34"
+                >
+                <span class="badge-chip">TENSURA RPG</span>
+                <span class="brand-title">GamePy — Caverna do Selo</span>
             </div>
-          </div>
+            <nav class="topnav" aria-label="Secoes principais">
+                <button type="button" class="tab-btn active" data-tab="play">Jogar</button>
+                <button type="button" class="tab-btn" data-tab="ranking">Ranking</button>
+                <button type="button" class="tab-btn" data-tab="howto">Como Jogar</button>
+            </nav>
+        </header>
 
-          <iframe
-            id="game-frame"
-            class="game-frame"
-            title="TensuraGame - GamePy"
-            allow="autoplay; fullscreen"
-          ></iframe>
+        <main class="main-wrap">
+            <section id="tab-play" class="tab-panel active">
+                <div id="menu-card" class="rpg-panel hero-card">
+                    <div class="hero-grid">
+                        <div class="hero-showcase">
+                            <div class="keyart-frame">
+                                <img
+                                    class="keyart-img"
+                                    src="media/menu_tempest_keyart_v1.png"
+                                    alt="Keyart da Caverna do Selo com Rimuru adormecido"
+                                >
+                                <div id="slime-patrol" class="slime-patrol" title="Clique no Rimuru">
+                                    <img
+                                        id="rimuru-walker"
+                                        class="rimuru-walker pixel-sprite"
+                                        src="media/rimuru_slime_01.png"
+                                        data-sprite-frames="media/rimuru_slime_01.png,media/rimuru_slime_02.png,media/rimuru_slime_03.png,media/rimuru_slime_04.png"
+                                        alt="Rimuru Slime animado"
+                                        width="48"
+                                        height="48"
+                                    >
+                                </div>
+                            </div>
 
-          <div id="touch-controls" class="touch-controls" aria-label="Controles de toque">
-            <div class="dpad">
-              <button type="button" class="touch-btn dpad-up" data-key="ArrowUp" data-code="ArrowUp" data-keycode="38" aria-label="Cima">Cima</button>
-              <div class="dpad-mid">
-                <button type="button" class="touch-btn" data-key="ArrowLeft" data-code="ArrowLeft" data-keycode="37" aria-label="Esquerda">Esq</button>
-                <button type="button" class="touch-btn" data-key="ArrowRight" data-code="ArrowRight" data-keycode="39" aria-label="Direita">Dir</button>
-              </div>
-              <button type="button" class="touch-btn dpad-down" data-key="ArrowDown" data-code="ArrowDown" data-keycode="40" aria-label="Baixo">Baixo</button>
-            </div>
-            <div class="action-pad">
-              <button type="button" class="touch-btn touch-action" data-key="e" data-code="KeyE" data-keycode="69" aria-label="Interagir">E / Acao</button>
-              <button type="button" class="touch-btn touch-pause" data-key="p" data-code="KeyP" data-keycode="80" aria-label="Pausa">Pausa</button>
-            </div>
-          </div>
-        </div>
-      </section>
+                            <div class="portrait-duo">
+                                <div class="portrait-card">
+                                    <img class="pixel-sprite" src="media/portrait_rimuru_slime_friendly.png" alt="Rimuru Tempest" width="44" height="44">
+                                    <div>
+                                        <strong>Rimuru Tempest</strong>
+                                        <span>Protagonista — Slime</span>
+                                    </div>
+                                </div>
+                                <div class="portrait-card">
+                                    <img class="pixel-sprite" src="media/portrait_veldora_dragon_proud.png" alt="Veldora Tempest" width="44" height="44">
+                                    <div>
+                                        <strong>Veldora Tempest</strong>
+                                        <span>Dragao da Tempestade</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-      <!-- Aba Ranking -->
-      <section id="tab-ranking" class="tab-panel">
-        <div class="card">
-          <div class="ranking-header">
-            <h2>Ranking Global</h2>
-            <select id="ranking-arc" class="arc-select" aria-label="Filtrar por arco">
-              <option value="caverna">Caverna do Selo</option>
-              <option value="veldora">Veldora</option>
-              <option value="lobos">Lobos Terriveis</option>
-              <option value="tempest">Tempest e Dwargon</option>
-            </select>
-          </div>
-          <p id="ranking-status" class="status-note">
-            O placar online sera ativado junto ao banco Neon Postgres no Estagio 5.
-          </p>
-          <div class="table-wrap">
-            <table class="ranking-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Jogador</th>
-                  <th>Arco</th>
-                  <th>Tempo</th>
-                  <th>Magiaules</th>
-                  <th>Nivel</th>
-                </tr>
-              </thead>
-              <tbody id="ranking-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+                        <div class="hero-controls">
+                            <span class="eyebrow">CAVERNA DO SELO · CAPITULO I</span>
+                            <h1>Aventure-se como Rimuru Slime</h1>
+                            <p class="subtitle">
+                                Desperte nas profundezas de Jura, colete cristais de magicules,
+                                domine suas habilidades unicas e forje sua alianca com Veldora.
+                            </p>
 
-      <!-- Aba Como Jogar -->
-      <section id="tab-howto" class="tab-panel">
-        <div class="card howto-card">
-          <h2>Controles e Recursos</h2>
-          <ul class="howto-list">
-            <li>Movimento: Setas do teclado ou WASD (no celular, use o direcional virtual).</li>
-            <li>Confirmar / Interagir: Enter, Espaco ou E.</li>
-            <li>Pausa e Opcoes: ESC ou P (volumes de musica/SFX e modo de timing).</li>
-            <li>Tela Cheia no PC: F11.</li>
-            <li>Save Local: gravado automaticamente na pasta do jogo e sincronizado com o IndexedDB do navegador. Use Exportar/Importar para backup manual.</li>
-          </ul>
-        </div>
-      </section>
-    </main>
+                            <div class="sage-dialogue" role="status" aria-live="polite">
+                                <img
+                                    class="sage-icon pixel-sprite"
+                                    src="media/icon_great_sage_01.png"
+                                    data-sprite-frames="media/icon_great_sage_01.png,media/icon_great_sage_02.png,media/icon_great_sage_03.png,media/icon_great_sage_04.png"
+                                    alt="Grande Sabio"
+                                    width="32"
+                                    height="32"
+                                >
+                                <div class="sage-copy">
+                                    <span class="sage-label">GRANDE SABIO</span>
+                                    <span id="sage-tip">Analise: Caverna do Selo e galeria de Veldora prontas para exploracao.</span>
+                                </div>
+                            </div>
 
-    <footer class="footer">
-      <span>Projeto autoral de <a href="https://github.com/ThyagoToledo" target="_blank" rel="noopener noreferrer">ThyagoToledo</a></span>
-    </footer>
-  </div>
+                            <div class="menu-actions">
+                                <button type="button" id="btn-play" class="btn-ui btn-primary">
+                                    Iniciar Jogo
+                                </button>
+                                <button type="button" id="btn-continue" class="btn-ui btn-accent" disabled>
+                                    Continuar (Save Local)
+                                </button>
+                            </div>
 
-  <script src="save-bridge.js"></script>
-  <script src="site.js"></script>
+                            <div class="save-actions">
+                                <button type="button" id="btn-export-save" class="btn-ui btn-ghost">
+                                    Exportar Save (.json)
+                                </button>
+                                <label class="btn-ui btn-ghost file-label" for="input-import-save">
+                                    Importar Save (.json)
+                                    <input id="input-import-save" type="file" accept="application/json,.json" hidden>
+                                </label>
+                            </div>
+                            <p id="save-status" class="save-status">Verificando save local...</p>
+
+                            <div class="skill-strip" aria-label="Habilidades iniciais">
+                                <div class="skill-pill">
+                                    <img class="pixel-sprite" src="media/ability_predator.png" alt="Predador" width="22" height="22">
+                                    <span>Predador</span>
+                                </div>
+                                <div class="skill-pill">
+                                    <img class="pixel-sprite" src="media/ability_great_sage.png" alt="Grande Sabio" width="22" height="22">
+                                    <span>Grande Sabio</span>
+                                </div>
+                                <div class="skill-pill">
+                                    <img class="pixel-sprite" src="media/ability_black_lightning.png" alt="Relampago Negro" width="22" height="22">
+                                    <span>Relampago Negro</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="stage-wrap" class="stage-wrap hidden">
+                    <div class="canvas-shell rpg-panel">
+                        <div id="loader-overlay" class="loader-overlay">
+                            <img
+                                class="loader-slime pixel-sprite"
+                                src="media/rimuru_slime_01.png"
+                                data-sprite-frames="media/rimuru_slime_01.png,media/rimuru_slime_02.png,media/rimuru_slime_03.png,media/rimuru_slime_04.png"
+                                alt="Rimuru carregando"
+                                width="64"
+                                height="64"
+                            >
+                            <p id="loader-status" class="loader-title">Invocando ambiente Python + pygame-ce...</p>
+                            <div class="loader-track">
+                                <div id="loader-bar" class="loader-bar"></div>
+                            </div>
+                            <p id="loader-percent" class="loader-percent">0%</p>
+                        </div>
+                        <iframe
+                            id="game-frame"
+                            class="game-frame"
+                            title="Tensura GamePy Runtime"
+                            allow="autoplay; fullscreen"
+                        ></iframe>
+                    </div>
+
+                    <div id="touch-controls" class="touch-controls" aria-label="Controles de toque">
+                        <div class="dpad">
+                            <span></span>
+                            <button type="button" class="touch-btn" data-key="ArrowUp" data-code="ArrowUp" data-keycode="38">Cima</button>
+                            <span></span>
+                            <button type="button" class="touch-btn" data-key="ArrowLeft" data-code="ArrowLeft" data-keycode="37">Esq</button>
+                            <button type="button" class="touch-btn" data-key="ArrowDown" data-code="ArrowDown" data-keycode="40">Baixo</button>
+                            <button type="button" class="touch-btn" data-key="ArrowRight" data-code="ArrowRight" data-keycode="39">Dir</button>
+                        </div>
+                        <div class="action-pad">
+                            <button type="button" class="touch-btn touch-action" data-key="e" data-code="KeyE" data-keycode="69">E / Acao</button>
+                            <button type="button" class="touch-btn touch-pause" data-key="Escape" data-code="Escape" data-keycode="27">Pausa</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-ranking" class="tab-panel">
+                <div class="parchment-panel ranking-card">
+                    <div class="ranking-header">
+                        <div class="ranking-title-row">
+                            <img class="pixel-sprite" src="media/emblem_tempest_council.png" alt="" width="34" height="34">
+                            <div>
+                                <h2>Ranking de Aventuras</h2>
+                                <p class="subtitle">Top 20 por arco — placar online conectado ao Neon Postgres no Estagio 5.</p>
+                            </div>
+                        </div>
+                        <label class="arc-filter">
+                            Arco:
+                            <select id="ranking-arc">
+                                <option value="arc1">Arco 1 — Caverna do Selo</option>
+                                <option value="arc2">Arco 2 — Encontro com Veldora</option>
+                                <option value="all">Campanha Completa</option>
+                            </select>
+                        </label>
+                    </div>
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jogador</th>
+                                <th>Arco</th>
+                                <th>Tempo</th>
+                                <th>Pontos</th>
+                                <th>Nivel</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-body"></tbody>
+                    </table>
+                    <p id="ranking-status" class="save-status"></p>
+                </div>
+            </section>
+
+            <section id="tab-howto" class="tab-panel">
+                <div class="rpg-panel howto-card">
+                    <h2>Controles e Persistencia</h2>
+                    <div class="howto-grid">
+                        <div class="howto-item">
+                            <div class="howto-head">
+                                <img class="pixel-sprite" src="media/rimuru_slime_01.png" alt="" width="28" height="28">
+                                <h3>Teclado (Desktop)</h3>
+                            </div>
+                            <ul>
+                                <li>Mover Slime: Setas ou W / A / S / D</li>
+                                <li>Interagir / Avancar: Enter ou E</li>
+                                <li>Pausar / Voltar: Esc</li>
+                                <li>Alternar tela cheia: F11 no navegador</li>
+                            </ul>
+                        </div>
+                        <div class="howto-item">
+                            <div class="howto-head">
+                                <img class="pixel-sprite" src="media/ability_predator.png" alt="" width="28" height="28">
+                                <h3>Toque (Celular / Tablet)</h3>
+                            </div>
+                            <ul>
+                                <li>D-pad virtual aparece em telas menores</li>
+                                <li>Botao E / Acao dispara confirmacao e dialogo</li>
+                                <li>Audio desbloqueia no primeiro toque ou clique</li>
+                            </ul>
+                        </div>
+                        <div class="howto-item">
+                            <div class="howto-head">
+                                <img class="pixel-sprite" src="media/ability_great_sage.png" alt="" width="28" height="28">
+                                <h3>Save Local</h3>
+                            </div>
+                            <ul>
+                                <li>Progresso salvo em IndexedDB no navegador</li>
+                                <li>Backup manual via Exportar / Importar JSON</li>
+                                <li>Mesmo formato de save da versao desktop</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Desenvolvedor: <a href="https://github.com/ThyagoToledo" target="_blank" rel="noopener noreferrer">ThyagoToledo</a></span>
+        </footer>
+    </div>
+
+    <script src="save-bridge.js"></script>
+    <script src="slime-fx.js"></script>
+    <script src="site.js"></script>
 </body>
 </html>

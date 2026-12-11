@@ -27,9 +27,9 @@
   async function refreshContinueButton() {
     const exists = await bridge.hasLocalSave();
     btnContinue.disabled = !exists;
-    if (exists && !saveStatus.textContent) {
-      saveStatus.textContent = "Save local detectado neste navegador.";
-    }
+    saveStatus.textContent = exists
+      ? "Save local detectado neste navegador."
+      : "Nenhum save local ainda — clique em Iniciar Jogo.";
   }
 
   function renderRankingRows(items) {
@@ -82,7 +82,8 @@
     loaderBar.style.width = "5%";
     loaderPercent.textContent = "5%";
     loaderStatus.textContent = "Carregando bundle WebAssembly...";
-    if (!gameFrame.getAttribute("src")) {
+    const currentSrc = gameFrame.getAttribute("src");
+    if (!currentSrc || currentSrc === "about:blank") {
       gameFrame.setAttribute("src", "game.html");
     }
     gameFrame.focus();
@@ -151,10 +152,10 @@
   }
 
   window.addEventListener("message", (event) => {
-    if (event.origin !== window.location.origin) {
+    if (!event.origin || event.origin === "null" || event.origin !== window.location.origin) {
       return;
     }
-    if (gameFrame.contentWindow && event.source !== gameFrame.contentWindow) {
+    if (!gameFrame.contentWindow || event.source !== gameFrame.contentWindow) {
       return;
     }
     const bridgeMessage = event.data;
@@ -162,8 +163,11 @@
       return;
     }
     if (bridgeMessage.type === "tensura:progress") {
-      const max = Math.max(1, Number(bridgeMessage.max || 100));
-      const clampedProgress = Math.max(0, Math.min(max, Number(bridgeMessage.value || 0)));
+      const rawMax = Number(bridgeMessage.max);
+      const rawVal = Number(bridgeMessage.value);
+      const max = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 100;
+      const val = Number.isFinite(rawVal) ? rawVal : 0;
+      const clampedProgress = Math.max(0, Math.min(max, val));
       const pct = Math.round((clampedProgress / max) * 100);
       loaderBar.style.width = `${pct}%`;
       loaderPercent.textContent = `${pct}%`;

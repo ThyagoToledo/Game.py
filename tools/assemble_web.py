@@ -16,7 +16,7 @@ SITE_DIR = GAMEPY_ROOT / "site"
 TEMPLATE_PATH = GAMEPY_ROOT / "tools" / "pygbag_default.tmpl"
 PYGBAG_MARKER = "pythons.js"
 MAX_APK_SIZE_MB = 25.0
-SITE_SHELL_FILES = ("index.html", "save-bridge.js", "site.js", "style.css")
+SITE_SHELL_FILES = ("index.html", "save-bridge.js", "slime-fx.js", "site.js", "style.css")
 
 
 def run_pygbag_build(gamepy_root: Path = GAMEPY_ROOT) -> None:
@@ -71,6 +71,13 @@ def assemble_site(
         if not src.is_file():
             raise FileNotFoundError(f"Missing site shell asset: {src}")
         shutil.copy2(src, build_web_dir / filename)
+
+    media_src = site_dir / "media"
+    if media_src.is_dir():
+        media_dst = build_web_dir / "media"
+        if media_dst.exists():
+            shutil.rmtree(media_dst)
+        shutil.copytree(media_src, media_dst)
 
     apks = list(build_web_dir.glob("*.apk"))
     if len(apks) != 1:

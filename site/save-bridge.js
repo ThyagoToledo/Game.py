@@ -29,8 +29,11 @@
   function isSafeFilename(name) {
     return (
       typeof name === "string"
+      && name.length <= 128
       && name !== "."
       && name !== ".."
+      && !name.startsWith(".")
+      && !name.includes("..")
       && name !== "__proto__"
       && name !== "constructor"
       && name !== "prototype"
@@ -169,14 +172,24 @@
       throw new Error("Formato de backup invalido.");
     }
 
+    const MAX_IMPORT_FILES = 32;
     const encoder = new TextEncoder();
     const entries = [];
+    let totalBytes = 0;
     for (const [name, content] of Object.entries(parsed.files)) {
+      if (entries.length >= MAX_IMPORT_FILES) {
+        throw new Error("Backup excede o limite de arquivos permitidos.");
+      }
       if (!isSafeFilename(name) || !name.endsWith(".json")) {
         continue;
       }
       const serialized = typeof content === "string" ? content : JSON.stringify(content, null, 2);
-      entries.push({ name, data: encoder.encode(serialized) });
+      const encoded = encoder.encode(serialized);
+      totalBytes += encoded.byteLength;
+      if (totalBytes > MAX_IMPORT_BYTES) {
+        throw new Error("Conteudo expandido excede o limite de 2 MB.");
+      }
+      entries.push({ name, data: encoded });
     }
     if (!entries.length) {
       throw new Error("Nenhum arquivo de save valido encontrado no backup.");
