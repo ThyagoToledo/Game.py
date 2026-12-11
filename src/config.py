@@ -5,11 +5,12 @@ import logging
 import os
 import sys
 from dataclasses import asdict, dataclass
-from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 import pygame
+
+from src.domain.reaction import TimingMode
 
 LOGGER = logging.getLogger("gamepy.config")
 
@@ -36,26 +37,7 @@ PAUSE_KEYS = (pygame.K_ESCAPE, pygame.K_p)
 FULLSCREEN_KEY = pygame.K_F11
 
 
-class TimingMode(StrEnum):
-    """Reaction window difficulty presets matching battle-dire-wolf-leader.json."""
-
-    STRATEGIC = "strategic"
-    WIDE = "wide"
-    STORY = "story"
-
-    @property
-    def display_label(self) -> str:
-        labels = {
-            TimingMode.STRATEGIC: "Normal",
-            TimingMode.WIDE: "Amplo",
-            TimingMode.STORY: "Historia",
-        }
-        return labels[self]
-
-    def next_mode(self) -> TimingMode:
-        order = (TimingMode.STRATEGIC, TimingMode.WIDE, TimingMode.STORY)
-        idx = order.index(self)
-        return order[(idx + 1) % len(order)]
+# TimingMode imported from src.domain.reaction to preserve pure domain boundary.
 
 
 @dataclass

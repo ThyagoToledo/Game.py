@@ -37,11 +37,13 @@ def test_site_shell_contracts_line_limits_and_no_dom_xss() -> None:
     site_dir = GAMEPY_ROOT / "site"
     html_text = (site_dir / "index.html").read_text(encoding="utf-8")
     bridge_text = (site_dir / "save-bridge.js").read_text(encoding="utf-8")
+    cutscene_text = (site_dir / "cutscene.js").read_text(encoding="utf-8")
     slime_fx_text = (site_dir / "slime-fx.js").read_text(encoding="utf-8")
     site_text = (site_dir / "site.js").read_text(encoding="utf-8")
     css_text = (site_dir / "style.css").read_text(encoding="utf-8")
 
     assert len(bridge_text.splitlines()) < 350
+    assert len(cutscene_text.splitlines()) < 350
     assert len(slime_fx_text.splitlines()) < 350
     assert len(site_text.splitlines()) < 350
     assert len(css_text.splitlines()) < 350
@@ -58,9 +60,10 @@ def test_site_shell_contracts_line_limits_and_no_dom_xss() -> None:
     assert 'id="magicule-canvas"' in html_text
     assert 'id="rimuru-walker"' in html_text
     assert 'src="save-bridge.js"' in html_text
+    assert 'src="cutscene.js"' in html_text
     assert 'src="slime-fx.js"' in html_text
 
-    for js_body in (bridge_text, slime_fx_text, site_text):
+    for js_body in (bridge_text, cutscene_text, slime_fx_text, site_text):
         assert "innerHTML" not in js_body
         assert "outerHTML" not in js_body
         assert "eval(" not in js_body
@@ -105,6 +108,7 @@ def test_assemble_site_idempotent_and_enforces_25mb_cap(tmp_path: Path) -> None:
     assert "pythons.js" in (build_web / "game.html").read_text(encoding="utf-8")
     assert 'id="game-frame"' in (build_web / "index.html").read_text(encoding="utf-8")
     assert (build_web / "save-bridge.js").is_file()
+    assert (build_web / "cutscene.js").is_file()
     assert (build_web / "slime-fx.js").is_file()
     assert (build_web / "site.js").is_file()
     assert (build_web / "style.css").is_file()

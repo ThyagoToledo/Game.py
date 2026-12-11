@@ -16,7 +16,14 @@ SITE_DIR = GAMEPY_ROOT / "site"
 TEMPLATE_PATH = GAMEPY_ROOT / "tools" / "pygbag_default.tmpl"
 PYGBAG_MARKER = "pythons.js"
 MAX_APK_SIZE_MB = 25.0
-SITE_SHELL_FILES = ("index.html", "save-bridge.js", "slime-fx.js", "site.js", "style.css")
+SITE_SHELL_FILES = (
+    "index.html",
+    "save-bridge.js",
+    "cutscene.js",
+    "slime-fx.js",
+    "site.js",
+    "style.css",
+)
 
 
 def run_pygbag_build(gamepy_root: Path = GAMEPY_ROOT) -> None:
