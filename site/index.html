@@ -44,17 +44,18 @@
                                     src="media/menu_keyart_slime.png"
                                     alt="Titulo SLIME sobre a Caverna do Selo com Rimuru adormecido"
                                 >
-                                <div id="slime-patrol" class="slime-patrol" title="Clique no Rimuru">
-                                    <img
-                                        id="rimuru-walker"
-                                        class="rimuru-walker pixel-sprite"
-                                        src="media/rimuru_slime_01.png"
-                                        data-sprite-frames="media/rimuru_slime_01.png,media/rimuru_slime_02.png,media/rimuru_slime_03.png,media/rimuru_slime_04.png"
-                                        alt="Rimuru Slime animado"
-                                        width="48"
-                                        height="48"
-                                    >
-                                </div>
+                            </div>
+
+                            <div id="slime-patrol" class="slime-patrol" title="Clique no Rimuru para pulsar magicules" aria-label="Rimuru Slime animado">
+                                <img
+                                    id="rimuru-walker"
+                                    class="rimuru-walker pixel-sprite"
+                                    src="media/rimuru_slime_01.png"
+                                    data-sprite-frames="media/rimuru_slime_01.png,media/rimuru_slime_02.png,media/rimuru_slime_03.png,media/rimuru_slime_04.png"
+                                    alt="Rimuru Slime animado"
+                                    width="36"
+                                    height="36"
+                                >
                             </div>
 
                             <div class="portrait-duo">
@@ -154,7 +155,11 @@
 
                     <div id="canvas-shell" class="canvas-shell rpg-panel">
                         <div id="start-cutscene" class="start-cutscene hidden">
-                            <img id="cutscene-frame" class="cutscene-frame" src="media/menu_keyart_slime.png" alt="Animacao de saida da caverna">
+                            <img id="cutscene-layer-0" class="cutscene-layer is-active" src="media/menu_keyart_slime.png" alt="Rimuru adormecido na caverna">
+                            <img id="cutscene-layer-1" class="cutscene-layer" src="media/start_anim_01.png" alt="Rimuru desperta na caverna">
+                            <img id="cutscene-layer-2" class="cutscene-layer" src="media/start_anim_02.png" alt="Rimuru salta pelas escadas">
+                            <img id="cutscene-layer-3" class="cutscene-layer" src="media/start_anim_03.png" alt="Rimuru sai para a Floresta de Jura">
+                            <div id="cutscene-bloom" class="cutscene-bloom" aria-hidden="true"></div>
                             <div class="cutscene-hud">
                                 <p id="cutscene-caption" class="cutscene-caption">Despertando na Caverna do Selo...</p>
                                 <button type="button" id="btn-skip-intro" class="btn-ui btn-ghost btn-sm">Pular Intro</button>

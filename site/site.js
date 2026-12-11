@@ -6,19 +6,10 @@
     throw new Error("tensuraSaveBridge nao carregado antes de site.js.");
   }
 
-  const CUTSCENE_STEPS = [
-    { src: "media/start_anim_01.png", caption: "Rimuru desperta entre os cristais da Caverna do Selo..." },
-    { src: "media/start_anim_02.png", caption: "Salto pela trilha ancestral rumo a superficie..." },
-    { src: "media/start_anim_03.png", caption: "A Floresta de Jura aguarda alem da saida!" },
-  ];
-
   const menuCard = document.getElementById("menu-card");
   const stageWrap = document.getElementById("stage-wrap");
   const canvasShell = document.getElementById("canvas-shell");
   const gameFrame = document.getElementById("game-frame");
-  const startCutscene = document.getElementById("start-cutscene");
-  const cutsceneFrame = document.getElementById("cutscene-frame");
-  const cutsceneCaption = document.getElementById("cutscene-caption");
   const btnSkipIntro = document.getElementById("btn-skip-intro");
   const btnBackMenu = document.getElementById("btn-back-menu");
   const btnFullscreen = document.getElementById("btn-fullscreen");
@@ -39,9 +30,9 @@
   const rankingStatus = document.getElementById("ranking-status");
 
   let rankingLoaded = false;
-  let cutsceneTimer = 0;
   let cutsceneDone = false;
   let runtimeReady = false;
+  let awaitingGesture = false;
   let audioMuted = false;
   let audioVolume = 100;
 
@@ -87,13 +78,25 @@
     rankingStatus.textContent = "Consultando ranking...";
     const rankingResponse = await bridge.fetchRanking(rankingArc.value, 20);
     if (!rankingResponse.ok) {
-      rankingStatus.textContent =
-        "Ranking online sera conectado ao Neon Postgres no Estagio 5.";
+      rankingStatus.textContent = "Ranking online sera conectado ao Neon Postgres no Estagio 5.";
       renderRankingRows([]);
       return;
     }
     rankingStatus.textContent = `Exibindo top ${rankingResponse.items.length} do arco selecionado.`;
     renderRankingRows(rankingResponse.items);
+  }
+
+  function focusGameCanvas() {
+    try {
+      gameFrame.focus();
+      const doc = gameFrame.contentDocument;
+      const canvasEl = doc ? doc.getElementById("canvas") : null;
+      if (canvasEl && typeof canvasEl.focus === "function") {
+        canvasEl.focus();
+      }
+    } catch (err) {
+      console.warn("focusGameCanvas:", err);
+    }
   }
 
   function pushAudioToFrame() {
@@ -112,60 +115,44 @@
     }
   }
 
-  function finishCutscene() {
-    window.clearTimeout(cutsceneTimer);
-    cutsceneDone = true;
-    startCutscene.classList.add("hidden");
-    cutsceneFrame.classList.remove("zooming");
-    if (runtimeReady) {
+  function revealRuntimeIfReady() {
+    if (!cutsceneDone) {
+      return;
+    }
+    if (runtimeReady || awaitingGesture) {
       loaderOverlay.classList.add("hidden");
+      focusGameCanvas();
     }
   }
 
-  function runStartCutscene() {
-    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      finishCutscene();
-      return;
+  function finishCutscene() {
+    cutsceneDone = true;
+    if (window.tensuraCutscene) {
+      window.tensuraCutscene.stop();
     }
-    cutsceneDone = false;
-    startCutscene.classList.remove("hidden");
-    let stepIndex = 0;
-
-    function advanceStep() {
-      if (cutsceneDone) {
-        return;
-      }
-      if (stepIndex >= CUTSCENE_STEPS.length) {
-        finishCutscene();
-        return;
-      }
-      const step = CUTSCENE_STEPS[stepIndex];
-      cutsceneFrame.src = step.src;
-      cutsceneFrame.classList.toggle("zooming", stepIndex === CUTSCENE_STEPS.length - 1);
-      cutsceneCaption.textContent = step.caption;
-      stepIndex += 1;
-      cutsceneTimer = window.setTimeout(advanceStep, 850);
-    }
-
-    advanceStep();
+    revealRuntimeIfReady();
   }
 
   function startGameFrame() {
     menuCard.classList.add("hidden");
     stageWrap.classList.remove("hidden");
-    if (!runtimeReady) {
+    cutsceneDone = false;
+    if (!runtimeReady && !awaitingGesture) {
       loaderOverlay.classList.remove("hidden");
       loaderBar.style.width = "5%";
       loaderPercent.textContent = "5%";
       loaderStatus.textContent = "Carregando bundle WebAssembly...";
     }
-    runStartCutscene();
+    if (window.tensuraCutscene) {
+      window.tensuraCutscene.play(finishCutscene);
+    } else {
+      finishCutscene();
+    }
     const currentSrc = gameFrame.getAttribute("src");
     if (!currentSrc || currentSrc === "about:blank") {
       gameFrame.setAttribute("src", "game.html");
     }
-    gameFrame.focus();
+    focusGameCanvas();
   }
 
   function returnToMenu() {
@@ -184,6 +171,7 @@
       } else {
         await document.exitFullscreen();
       }
+      focusGameCanvas();
     } catch (err) {
       console.warn("fullscreen:", err);
     }
@@ -195,10 +183,8 @@
     if (!win || !doc) {
       return;
     }
+    focusGameCanvas();
     const canvas = doc.getElementById("canvas");
-    if (canvas && typeof canvas.focus === "function") {
-      canvas.focus();
-    }
     const key = btn.dataset.key || "";
     const code = btn.dataset.code || "";
     const keyCode = Number(btn.dataset.keycode || "0");
@@ -265,14 +251,16 @@
       if (bridgeMessage.status) {
         loaderStatus.textContent = String(bridgeMessage.status);
       }
+    } else if (bridgeMessage.type === "tensura:await_gesture") {
+      awaitingGesture = true;
+      revealRuntimeIfReady();
     } else if (bridgeMessage.type === "tensura:ready") {
+      awaitingGesture = false;
       runtimeReady = true;
       loaderBar.style.width = "100%";
       loaderPercent.textContent = "100%";
       pushAudioToFrame();
-      if (cutsceneDone) {
-        loaderOverlay.classList.add("hidden");
-      }
+      revealRuntimeIfReady();
     }
   });
 
@@ -297,10 +285,12 @@
   btnFullscreen.addEventListener("click", toggleFullscreen);
   document.addEventListener("fullscreenchange", () => {
     btnFullscreen.textContent = document.fullscreenElement ? "Sair Tela Cheia" : "Tela Cheia";
+    focusGameCanvas();
   });
   btnMute.addEventListener("click", () => {
     audioMuted = !audioMuted;
     pushAudioToFrame();
+    focusGameCanvas();
   });
   volumeSlider.addEventListener("input", () => {
     audioVolume = Number(volumeSlider.value || 0);

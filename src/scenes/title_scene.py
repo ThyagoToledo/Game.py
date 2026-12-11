@@ -200,9 +200,10 @@ class TitleScene(Scene):
         for btn in self.buttons:
             btn.draw(surface)
 
-        footer = self.app.assets.get_font(13).render(
-            "Setas/W/S ou Mouse para navegar  |  Enter/Espaco confirmar  |  F11 tela cheia",
-            True,
-            (205, 220, 240),
+        footer_text = (
+            "Setas/W/S ou Mouse para navegar  |  Enter/Espaco confirmar  |  Esc opcoes"
+            if self.app.is_web
+            else "Setas/W/S ou Mouse para navegar  |  Enter/Espaco confirmar  |  F11 tela cheia"
         )
+        footer = self.app.assets.get_font(13).render(footer_text, True, (205, 220, 240))
         surface.blit(footer, ((VIRTUAL_WIDTH - footer.get_width()) // 2, VIRTUAL_HEIGHT - 28))

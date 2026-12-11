@@ -239,6 +239,7 @@ class GameApp:
         # In Emscripten/Pygbag, browser requestAnimationFrame paces frames via asyncio.sleep(0);
         # passing TARGET_FPS to clock.tick() on web causes double-throttling.
         tick_fps = 0 if self.is_web else TARGET_FPS
+        ready_notified = False
         try:
             while self._running:
                 dt = min(self.clock.tick(tick_fps) / 1000.0, 0.05)
@@ -247,7 +248,21 @@ class GameApp:
                     break
                 self.update(dt)
                 self.render()
+                if self.is_web and not ready_notified:
+                    ready_notified = True
+                    _notify_web_frame_ready()
                 await asyncio.sleep(0)
         finally:
             while self._stack:
                 self.pop_scene()
+
+
+def _notify_web_frame_ready() -> None:
+    """Signal the Pygbag HTML wrapper only after Pygame renders its first real frame."""
+    try:
+        import platform
+
+        if hasattr(platform.window, "tensuraMarkGameReady"):
+            platform.window.tensuraMarkGameReady()
+    except Exception as exc:
+        LOGGER.debug("tensuraMarkGameReady notification skipped: %s", exc)

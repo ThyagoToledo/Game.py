@@ -84,6 +84,7 @@ def test_site_shell_contracts_line_limits_and_no_dom_xss() -> None:
     tmpl_text = (GAMEPY_ROOT / "tools" / "pygbag_default.tmpl").read_text(encoding="utf-8")
     assert "installTensuraAudioHook" in tmpl_text
     assert "tensuraSetAudio" in tmpl_text
+    assert "tensuraMarkGameReady" in tmpl_text
     assert 'fb_width : "960"' in tmpl_text
     assert "object-fit: contain;" in tmpl_text
 

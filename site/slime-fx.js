@@ -7,9 +7,15 @@
         "Analise: Caverna do Selo e galeria de Veldora prontas para exploracao.",
         "Habilidade Unica [Grande Sabio]: progresso salvo automaticamente no IndexedDB.",
         "Controle rapido: WASD ou Setas movem; E/Enter interagem com cristais e ervas.",
-        "Dica: clique no Rimuru acima para liberar um pulso de magicules!",
+        "Dica: clique no Rimuru para liberar um pulso de magicules!",
     ];
     const COLORS = ["#38bdf8", "#7dd3fc", "#22d3ee", "#fbbf24", "#a5f3fc"];
+    const CUTSCENE_BEATS = [
+        { delay: 0, layer: 0, bloom: false, caption: "Despertando nas profundezas da Caverna do Selo..." },
+        { delay: 700, layer: 1, bloom: false, caption: "Rimuru abre os olhos entre os cristais azuis..." },
+        { delay: 1650, layer: 2, bloom: false, caption: "Saltando pelas escadas rumo a superficie..." },
+        { delay: 2600, layer: 3, bloom: true, caption: "A Floresta de Jura aguarda alem do selo!" },
+    ];
 
     let canvas = null;
     let ctx = null;
@@ -22,12 +28,13 @@
     let spriteNodes = [];
     let spriteAccum = 0;
     let lastTs = 0;
+    let cutsceneTimers = [];
 
     const slime = {
         el: null,
         stage: null,
-        x: 72,
-        vx: 44,
+        x: 24,
+        vx: 46,
         dir: 1,
         hopPhase: 0,
         boost: 0,
@@ -114,7 +121,7 @@
         if (width < 80) {
             return;
         }
-        const maxBound = Math.max(48, width - 56);
+        const maxBound = Math.max(48, width - 48);
         const speedMult = slime.boost > 0 ? 2.1 : 1.0;
         slime.boost = Math.max(0, slime.boost - dt);
         slime.x += slime.vx * speedMult * dt;
@@ -122,15 +129,15 @@
             slime.x = maxBound;
             slime.vx = -Math.abs(slime.vx);
             slime.dir = -1;
-        } else if (slime.x <= 12) {
-            slime.x = 12;
+        } else if (slime.x <= 8) {
+            slime.x = 8;
             slime.vx = Math.abs(slime.vx);
             slime.dir = 1;
         }
 
         slime.hopPhase += dt * (slime.boost > 0 ? 11.5 : 5.6);
         const wave = Math.sin(slime.hopPhase);
-        const hopHeight = Math.max(0, wave) * (slime.boost > 0 ? 16 : 8);
+        const hopHeight = Math.max(0, wave) * (slime.boost > 0 ? 12 : 6);
         const squashX = wave < 0 ? 1.1 : 0.94;
         const squashY = wave < 0 ? 0.88 : 1.08;
         slime.el.style.transform =
@@ -199,6 +206,50 @@
         tipIndex = (tipIndex + 1) % SAGE_TIPS.length;
         tipEl.textContent = SAGE_TIPS[tipIndex];
     }
+
+    function clearCutsceneTimers() {
+        while (cutsceneTimers.length) { window.clearTimeout(cutsceneTimers.pop()); }
+    }
+
+    function setCutsceneLayer(activeIdx, bloomLit, captionText) {
+        for (let i = 0; i < 4; i += 1) {
+            const layer = document.getElementById("cutscene-layer-" + i);
+            if (layer) { layer.classList.toggle("is-active", i <= activeIdx); }
+        }
+        const bloomEl = document.getElementById("cutscene-bloom");
+        if (bloomEl) { bloomEl.classList.toggle("is-lit", bloomLit); }
+        const capEl = document.getElementById("cutscene-caption");
+        if (capEl && captionText) { capEl.textContent = captionText; }
+    }
+
+    window.tensuraCutscene = {
+        stop: function () {
+            clearCutsceneTimers();
+            const wrap = document.getElementById("start-cutscene");
+            if (wrap) { wrap.classList.add("hidden"); wrap.classList.remove("is-panning"); }
+            setCutsceneLayer(0, false, CUTSCENE_BEATS[0].caption);
+        },
+        play: function (onDone) {
+            clearCutsceneTimers();
+            const wrap = document.getElementById("start-cutscene");
+            if (!wrap || REDUCED_MOTION) {
+                if (typeof onDone === "function") { onDone(); }
+                return;
+            }
+            setCutsceneLayer(0, false, CUTSCENE_BEATS[0].caption);
+            wrap.classList.remove("hidden", "is-panning");
+            window.requestAnimationFrame(function () { wrap.classList.add("is-panning"); });
+            CUTSCENE_BEATS.forEach(function (beat) {
+                cutsceneTimers.push(window.setTimeout(function () {
+                    setCutsceneLayer(beat.layer, beat.bloom, beat.caption);
+                }, beat.delay));
+            });
+            cutsceneTimers.push(window.setTimeout(function () {
+                window.tensuraCutscene.stop();
+                if (typeof onDone === "function") { onDone(); }
+            }, 3550));
+        },
+    };
 
     function tick(ts) {
         if (!lastTs) {

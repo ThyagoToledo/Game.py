@@ -390,6 +390,10 @@ window.tensuraRequestPersist = function() {
 };
 
 window.__tensuraReadySent = false;
+window.__tensuraGameStarted = false;
+window.tensuraMarkGameReady = function() {
+    window.__tensuraGameStarted = true;
+};
 const _tensuraProgressTimer = setInterval(() => {
     if (window.__tensuraReadySent) {
         clearInterval(_tensuraProgressTimer);
@@ -401,12 +405,22 @@ const _tensuraProgressTimer = setInterval(() => {
         const progressEl = document.getElementById("progress");
         const statusEl = document.getElementById("status");
         const infoEl = document.getElementById("infobox");
-        if (canvasEl && canvasEl.width >= 320 && canvasEl.height >= 200) {
+        if (window.__tensuraGameStarted && canvasEl && canvasEl.width >= 320 && canvasEl.height >= 200) {
             window.__tensuraReadySent = true;
             if (target) {
                 target.postMessage({ type: "tensura:ready" }, window.location.origin);
             }
             clearInterval(_tensuraProgressTimer);
+            return;
+        }
+        const awaitingGesture = Boolean(
+            infoEl && infoEl.style.display === "block" && window.MM && !window.MM.UME
+        );
+        if (target && awaitingGesture) {
+            target.postMessage(
+                { type: "tensura:await_gesture", status: infoEl.innerText || "Clique para ativar o audio e jogar." },
+                window.location.origin
+            );
             return;
         }
         if (target && progressEl) {
@@ -435,21 +449,47 @@ window.__tensuraMasterGains = [];
     if (!OrigCtx || OrigCtx.__tensuraWrapped) {
         return;
     }
-    function WrappedAudioContext(options) {
-        const ctx = options ? new OrigCtx(options) : new OrigCtx();
+    function ensureMasterForContext(ctx) {
+        if (!ctx || ctx.__tensuraMaster) {
+            return ctx ? ctx.__tensuraMaster : null;
+        }
         try {
-            const realDest = ctx.destination;
+            const realDest = ctx.__tensuraRealDestination || ctx.destination;
             const master = ctx.createGain();
             master.gain.value = window.__tensuraAudioMuted ? 0 : window.__tensuraAudioVolume;
-            master.connect(realDest);
+            master.__tensuraRawConnect = AudioNode.prototype.connect;
+            master.__tensuraRawConnect.call(master, realDest);
+            ctx.__tensuraRealDestination = realDest;
+            ctx.__tensuraMaster = master;
             window.__tensuraMasterGains.push({ ctx, master });
             Object.defineProperty(ctx, "destination", {
                 configurable: true,
                 get: function () { return master; },
             });
+            return master;
         } catch (err) {
             console.warn("tensuraAudioHook:", err);
+            return null;
         }
+    }
+    if (window.AudioNode && !AudioNode.prototype.__tensuraConnectWrapped) {
+        const origConnect = AudioNode.prototype.connect;
+        AudioNode.prototype.connect = function (dest) {
+            if (dest && this.context && this !== this.context.__tensuraMaster && dest === this.context.__tensuraRealDestination) {
+                const master = ensureMasterForContext(this.context);
+                if (master) {
+                    const args = Array.prototype.slice.call(arguments);
+                    args[0] = master;
+                    return origConnect.apply(this, args);
+                }
+            }
+            return origConnect.apply(this, arguments);
+        };
+        AudioNode.prototype.__tensuraConnectWrapped = true;
+    }
+    function WrappedAudioContext(options) {
+        const ctx = options ? new OrigCtx(options) : new OrigCtx();
+        ensureMasterForContext(ctx);
         return ctx;
     }
     WrappedAudioContext.prototype = OrigCtx.prototype;
@@ -525,12 +565,16 @@ window.addEventListener("message", function(event) {
         }
 
         #infobox {
-            position: fixed; /* center relative to viewport */
-            background: green;
-            color: blue;
+            position: fixed;
+            background: rgba(7, 19, 36, 0.94);
+            color: #e0f2fe;
+            border: 2px solid #38bdf8;
+            border-radius: 10px;
+            font-family: "Segoe UI", system-ui, sans-serif;
             font-weight: bold;
-            padding: 12px 24px;
- /*           display: none; */
+            padding: 14px 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
             z-index: 999999;
         }
         div.emscripten { text-align: center; }
