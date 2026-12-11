@@ -41,8 +41,8 @@
                             <div class="keyart-frame">
                                 <img
                                     class="keyart-img"
-                                    src="media/menu_tempest_keyart_v1.png"
-                                    alt="Keyart da Caverna do Selo com Rimuru adormecido"
+                                    src="media/menu_keyart_slime.png"
+                                    alt="Titulo SLIME sobre a Caverna do Selo com Rimuru adormecido"
                                 >
                                 <div id="slime-patrol" class="slime-patrol" title="Clique no Rimuru">
                                     <img
@@ -137,7 +137,30 @@
                 </div>
 
                 <div id="stage-wrap" class="stage-wrap hidden">
-                    <div class="canvas-shell rpg-panel">
+                    <div class="stage-bar">
+                        <div class="stage-bar-left">
+                            <button type="button" id="btn-back-menu" class="btn-ui btn-ghost btn-sm">Menu</button>
+                            <span class="badge-chip">CAVERNA DO SELO</span>
+                        </div>
+                        <div class="stage-bar-right">
+                            <div class="audio-control">
+                                <button type="button" id="btn-mute" class="btn-ui btn-ghost btn-sm" aria-pressed="false">Som: Ativo</button>
+                                <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="100" aria-label="Volume do jogo">
+                                <span id="volume-label" class="volume-label">100%</span>
+                            </div>
+                            <button type="button" id="btn-fullscreen" class="btn-ui btn-primary btn-sm">Tela Cheia</button>
+                        </div>
+                    </div>
+
+                    <div id="canvas-shell" class="canvas-shell rpg-panel">
+                        <div id="start-cutscene" class="start-cutscene hidden">
+                            <img id="cutscene-frame" class="cutscene-frame" src="media/menu_keyart_slime.png" alt="Animacao de saida da caverna">
+                            <div class="cutscene-hud">
+                                <p id="cutscene-caption" class="cutscene-caption">Despertando na Caverna do Selo...</p>
+                                <button type="button" id="btn-skip-intro" class="btn-ui btn-ghost btn-sm">Pular Intro</button>
+                            </div>
+                        </div>
+
                         <div id="loader-overlay" class="loader-overlay">
                             <img
                                 class="loader-slime pixel-sprite"
@@ -158,6 +181,7 @@
                             class="game-frame"
                             title="Tensura GamePy Runtime"
                             allow="autoplay; fullscreen"
+                            allowfullscreen
                         ></iframe>
                     </div>
 
@@ -227,17 +251,17 @@
                                 <li>Mover Slime: Setas ou W / A / S / D</li>
                                 <li>Interagir / Avancar: Enter ou E</li>
                                 <li>Pausar / Voltar: Esc</li>
-                                <li>Alternar tela cheia: F11 no navegador</li>
+                                <li>Tela cheia: Botao Tela Cheia ou F11</li>
                             </ul>
                         </div>
                         <div class="howto-item">
                             <div class="howto-head">
                                 <img class="pixel-sprite" src="media/ability_predator.png" alt="" width="28" height="28">
-                                <h3>Toque (Celular / Tablet)</h3>
+                                <h3>Toque e Audio</h3>
                             </div>
                             <ul>
                                 <li>D-pad virtual aparece em telas menores</li>
-                                <li>Botao E / Acao dispara confirmacao e dialogo</li>
+                                <li>Controle de volume e mudo na barra do jogo</li>
                                 <li>Audio desbloqueia no primeiro toque ou clique</li>
                             </ul>
                         </div>

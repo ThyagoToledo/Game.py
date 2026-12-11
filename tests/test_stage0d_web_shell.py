@@ -51,6 +51,10 @@ def test_site_shell_contracts_line_limits_and_no_dom_xss() -> None:
     assert 'id="btn-continue"' in html_text
     assert 'id="btn-export-save"' in html_text
     assert 'id="input-import-save"' in html_text
+    assert 'id="btn-fullscreen"' in html_text
+    assert 'id="btn-mute"' in html_text
+    assert 'id="volume-slider"' in html_text
+    assert 'id="start-cutscene"' in html_text
     assert 'id="magicule-canvas"' in html_text
     assert 'id="rimuru-walker"' in html_text
     assert 'src="save-bridge.js"' in html_text
@@ -64,7 +68,7 @@ def test_site_shell_contracts_line_limits_and_no_dom_xss() -> None:
     media_dir = site_dir / "media"
     existing_media = {p.name for p in media_dir.iterdir() if p.is_file()}
     referenced_media: set[str] = set()
-    for source_text in (html_text, css_text, slime_fx_text):
+    for source_text in (html_text, css_text, slime_fx_text, site_text):
         for ref in re.findall(r"media/([A-Za-z0-9_.-]+)", source_text):
             assert ref in existing_media, f"Missing or case-mismatched media asset: {ref}"
             referenced_media.add(ref)
@@ -76,6 +80,12 @@ def test_site_shell_contracts_line_limits_and_no_dom_xss() -> None:
     assert "MAX_IMPORT_BYTES" in bridge_text
     assert "SAFE_FILENAME_RE" in bridge_text
     assert ".touch-controls" in css_text
+
+    tmpl_text = (GAMEPY_ROOT / "tools" / "pygbag_default.tmpl").read_text(encoding="utf-8")
+    assert "installTensuraAudioHook" in tmpl_text
+    assert "tensuraSetAudio" in tmpl_text
+    assert 'fb_width : "960"' in tmpl_text
+    assert "object-fit: contain;" in tmpl_text
 
 
 def test_assemble_site_idempotent_and_enforces_25mb_cap(tmp_path: Path) -> None:

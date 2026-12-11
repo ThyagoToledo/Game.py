@@ -23,7 +23,7 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#030712"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
@@ -78,7 +78,7 @@ async def custom_site():
         __import__(__name__).__file__ = main
 
         # now make a prompt
-        msg  = "Ready to start ! Please click/touch page"
+        msg  = "Pronto para iniciar! Clique ou toque na tela."
         platform.window.infobox.innerText = msg
         print("\n"*4, f"    * Waiting for media user engagement. {msg} *" , "\n"*4)
 
@@ -94,7 +94,7 @@ async def custom_site():
 
 
     def ui_callback(pkg):
-        platform.window.infobox.innerText = f"installing {pkg}"
+        platform.window.infobox.innerText = f"Carregando {pkg}..."
 
     saves_dir = (appdir / "assets" / "saves").as_posix()
     platform.window.tensuraIdbRestore(saves_dir)
@@ -174,8 +174,8 @@ config = {
     autorun : {{cookiecutter.autorun}},
     PYBUILD : "{{cookiecutter.PYBUILD}}",
     fb_ar   :  1.77,
-    fb_width : "{{cookiecutter.width}}",
-    fb_height : "{{cookiecutter.height}}"
+    fb_width : "960",
+    fb_height : "540"
 }
 
 function show_infobox() {
@@ -426,6 +426,76 @@ const _tensuraProgressTimer = setInterval(() => {
     }
 }, 120);
 
+window.__tensuraAudioVolume = 1.0;
+window.__tensuraAudioMuted = false;
+window.__tensuraMasterGains = [];
+
+(function installTensuraAudioHook() {
+    const OrigCtx = window.AudioContext || window.webkitAudioContext;
+    if (!OrigCtx || OrigCtx.__tensuraWrapped) {
+        return;
+    }
+    function WrappedAudioContext(options) {
+        const ctx = options ? new OrigCtx(options) : new OrigCtx();
+        try {
+            const realDest = ctx.destination;
+            const master = ctx.createGain();
+            master.gain.value = window.__tensuraAudioMuted ? 0 : window.__tensuraAudioVolume;
+            master.connect(realDest);
+            window.__tensuraMasterGains.push({ ctx, master });
+            Object.defineProperty(ctx, "destination", {
+                configurable: true,
+                get: function () { return master; },
+            });
+        } catch (err) {
+            console.warn("tensuraAudioHook:", err);
+        }
+        return ctx;
+    }
+    WrappedAudioContext.prototype = OrigCtx.prototype;
+    WrappedAudioContext.__tensuraWrapped = true;
+    if (window.AudioContext) {
+        window.AudioContext = WrappedAudioContext;
+    }
+    if (window.webkitAudioContext) {
+        window.webkitAudioContext = WrappedAudioContext;
+    }
+})();
+
+window.tensuraSetAudio = function(volume, muted) {
+    const num = volume !== null && volume !== "" ? Number(volume) : 1.0;
+    const clamped = Number.isFinite(num) ? Math.max(0, Math.min(1, num)) : 1.0;
+    const isMuted = Boolean(muted);
+    window.__tensuraAudioVolume = clamped;
+    window.__tensuraAudioMuted = isMuted;
+    const targetGain = isMuted ? 0 : clamped;
+    for (const entry of window.__tensuraMasterGains) {
+        try {
+            if (entry && entry.master && entry.ctx && entry.ctx.state !== "closed") {
+                entry.master.gain.setValueAtTime(targetGain, entry.ctx.currentTime || 0);
+            }
+        } catch (err) {
+            console.warn("tensuraSetAudio:", err);
+        }
+    }
+};
+
+window.addEventListener("message", function(event) {
+    if (!event.origin || event.origin === "null" || event.origin !== window.location.origin) {
+        return;
+    }
+    if (window.parent && window.parent !== window && event.source !== window.parent) {
+        return;
+    }
+    const data = event.data;
+    if (!data || typeof data !== "object") {
+        return;
+    }
+    if (data.type === "tensura:audio") {
+        window.tensuraSetAudio(data.volume, data.muted);
+    }
+});
+
 </script>
 
     <title>{{cookiecutter.title}}</title>
@@ -471,13 +541,14 @@ const _tensuraProgressTimer = setInterval(() => {
         /* average size of droid screen 470dp x 320dp  */
         canvas.emscripten {
             border: 0px none;
-            background-color: transparent;
-            width: 100%;
-            height: 100%;
+            background-color: #030712;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain;
             z-index: 5;
 
             padding: 0;
-            margin: 0 auto;
+            margin: auto;
 
             position: absolute;
             top: 0;
@@ -489,8 +560,9 @@ const _tensuraProgressTimer = setInterval(() => {
         body {
             font-family: arial;
             margin: 0;
-            padding: none;
-            background-color:powderblue;
+            padding: 0;
+            overflow: hidden;
+            background-color: #030712;
         }
 
         .topright{
@@ -542,7 +614,7 @@ const _tensuraProgressTimer = setInterval(() => {
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
-        <div class="emscripten" id="status">Downloading...</div>
+        <div class="emscripten" id="status">Carregando arquivos...</div>
         <div class="emscripten">
             <progress value="0" max="100" id="progress"></progress>
         </div>
@@ -551,8 +623,8 @@ const _tensuraProgressTimer = setInterval(() => {
 
 
     <canvas class="emscripten" id="canvas"
-width="1px"
-height="1px"
+width="960"
+height="540"
     oncontextmenu="event.preventDefault()" tabindex=1>
     </canvas>
 
@@ -562,7 +634,7 @@ height="{{cookiecutter.height}}px"
     oncontextmenu="event.preventDefault()" tabindex=1 hidden>
     </canvas>
 
-    <div id="infobox">Loading, please wait ...</div>
+    <div id="infobox">Preparando ambiente do jogo...</div>
 
     <div id=html></div>
 
@@ -664,8 +736,11 @@ frameborder="1"
 
     function _isSafeUrl(rawUrl) {
         try {
+            if (!window.location.origin || window.location.origin === "null") {
+                return false;
+            }
             const parsed = new URL(rawUrl, window.location.href);
-            return parsed.origin === window.location.origin || parsed.protocol === "https:";
+            return parsed.protocol === "https:" || parsed.origin === window.location.origin;
         } catch (_err) {
             return false;
         }
